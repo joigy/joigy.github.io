@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joy Pan — 潘政跃的个人作品集</title>
-  <meta name="description" content="我研究大模型怎样读懂符号，也写工具，追踪程序从哪一步开始跑偏。">
+  <title>潘政跃 Zhengyue Pan — 大模型推理与机器学习 | Joy Pan</title>
+  <meta name="description" content="我在中国科学院软件研究所读研，研究大模型如何结合图查询和逻辑推理。 APSEC 2025 第一作者，曾参与 GPU 时序异常检测。">
   <meta name="theme-color" content="#f6f5f0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Joy Pan — 潘政跃的个人作品集">
-  <meta property="og:description" content="我研究大模型怎样读懂符号，也写工具，追踪程序从哪一步开始跑偏。">
-  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26c">
+  <meta property="og:title" content="潘政跃 Zhengyue Pan — 大模型推理与机器学习 | Joy Pan">
+  <meta property="og:description" content="我在中国科学院软件研究所读研，研究大模型如何结合图查询和逻辑推理。 APSEC 2025 第一作者，曾参与 GPU 时序异常检测。">
+  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan 与朱红色三叶结雕塑">
@@ -20,18 +20,21 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Zhengyue Pan","alternateName":["Joy Pan","潘政跃"],"url":"https://joigy.github.io/","sameAs":["https://github.com/joigy"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Hangzhou Dianzi University"},"affiliation":[{"@type":"Organization","name":"University of Chinese Academy of Sciences"},{"@type":"Organization","name":"Institute of Software, Chinese Academy of Sciences"}]}</script>
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
-  <script defer src="/js/sculpture.js?v=26-12-26c"></script>
-  <script defer src="/js/playground.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
+  <script defer src="/js/sculpture.js?v=26-12-26d"></script>
+  <script defer src="/js/playground.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio home">
   <a class="skip" href="#main">跳到正文</a>
@@ -51,10 +54,10 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单"><span></span><span></span></button>
     <nav id="navigation" aria-label="主导航">
       <a href="/#work">作品</a>
-        <a href="/#research">研究</a>
+        <a href="/#research">论文</a>
         <a href="/#path">经历</a>
         <a href="/#engineering">技术</a>
-        <a href="/#writing">文章</a>
+        <a href="/#writing">手记</a>
         <a href="/#play">实验室</a>
         <a href="/#about">联系</a>
       <a class="menu-profile" href="/resume/">面试速览</a>
@@ -88,10 +91,15 @@
           </svg>
         </h1>
         <div class="bio">
-          <p class="role">潘政跃<span aria-hidden="true"> / </span>AI 研究与应用开发</p>
-          <p>我研究大模型怎样读懂符号，也写工具，追踪程序从哪一步开始跑偏。</p>
+          <p class="role">潘政跃<span aria-hidden="true"> / </span>大模型推理与机器学习</p>
+          <p>我在中国科学院软件研究所读研，研究大模型如何结合图查询和逻辑推理。</p>
+          <div class="highlights" role="group" aria-label="项目亮点">
+            <a href="#research">APSEC 2025 一作</a>
+            <a href="/work/gpu/">AI 算法实习</a>
+            <a href="#awards">数模国一</a>
+          </div>
         </div>
-        <div class="actions"><a class="action primary" href="/resume/">面试速览</a><a class="action outline" href="/output/pdf/joy-pan-zh.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>下载简历</a></div>
+        <div class="actions"><a class="action primary" href="/resume/">面试速览</a><a class="action outline" href="/output/pdf/joy-pan-zh.pdf?v=26-12-26d" download><svg aria-hidden="true"><use href="#download"/></svg>下载简历</a></div>
       </div>
       <figure class="stage" aria-label="可以旋转的生成艺术作品">
         <div class="artboard">
@@ -126,97 +134,116 @@
   </div>
     <div class="works">
       <article>
-        <a class="work-link" href="/work/tokens/">
+        <a class="work-link" href="/work/reasoning/">
           <span class="work-cover">
-            <img src="/img/tokens.svg" width="600" height="484" alt="">
+            <img src="/img/reasoning.svg" width="600" height="484" alt="">
             <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
           </span>
-          <div class="work-info"><h3>符号切片</h3><span class="mono">大模型研究</span></div>
-          <p>同一算式，换个变量名就从 11 个 token 变成了 17 个。试着改名，比较两套分词器的切分。</p>
-          <span class="tech">Python · tiktoken · JavaScript</span>
+          <div class="work-info"><h3>图与逻辑推理</h3><span class="mono">大模型研究</span></div>
+          <p>把“所有”换成“至少一个”，谁还符合条件？我把大模型的推理过程拆成能逐步检查的查询。</p>
+          <span class="tech">Python · LangChain · AST</span>
         </a>
       </article>
       <article>
-        <a class="work-link" href="/work/packets/">
+        <a class="work-link" href="/work/sampling/">
           <span class="work-cover">
-            <img src="/img/packets.svg" width="600" height="484" alt="">
+            <img src="/img/sampling.svg" width="600" height="484" alt="">
             <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
           </span>
-          <div class="work-info"><h3>数据包观察器</h3><span class="mono">软件工具</span></div>
-          <p>开发图形化网络分析工具，修复离线筛选丢记录的问题，用 9 条样本验证条件切换。</p>
-          <span class="tech">Python · Tkinter · libpcap</span>
+          <div class="work-info"><h3>软件性能预测</h3><span class="mono">APSEC 2025 一作</span></div>
+          <p>软件开关太多，组合测不完。我研究先测哪些配置，再用有限的样本预测其余配置的性能。</p>
+          <span class="tech">Transformer · FTA · DAGS</span>
         </a>
       </article>
       <article>
-        <a class="work-link" href="/work/replay/">
+        <a class="work-link" href="/work/gpu/">
           <span class="work-cover">
-            <img src="/img/replay.svg" width="600" height="484" alt="">
+            <img src="/img/gpu.svg" width="600" height="484" alt="">
             <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
           </span>
-          <div class="work-info"><h3>网页测试回放</h3><span class="mono">智能体评测</span></div>
-          <p>把购物车测试改编成分步回放。编辑后的数字一样，保存结果却可能是通过、失败或证据不足。</p>
-          <span class="tech">JavaScript · DOM · State machine</span>
+          <div class="work-info"><h3>GPU 异常检测</h3><span class="mono">算法实习</span></div>
+          <p>负载切换时，正常曲线也会跳变。我参与设计时序模型，结合工况信息判断变化是否异常。</p>
+          <span class="tech">PyTorch · LSTM · DCGM · MLflow</span>
         </a>
       </article>
+    </div>
+    <div class="more-work">
+      <h3>更多交互实验</h3>
+      <a class="work-link" href="/work/tokens/">
+        <img src="/img/tokens.svg" width="72" height="58" alt="">
+        <span>符号切片</span>
+      </a><a class="work-link" href="/work/packets/">
+        <img src="/img/packets.svg" width="72" height="58" alt="">
+        <span>数据包观察器</span>
+      </a><a class="work-link" href="/work/replay/">
+        <img src="/img/replay.svg" width="72" height="58" alt="">
+        <span>网页测试回放</span>
+      </a>
     </div>
   </section>
 <section class="research section" id="research" aria-labelledby="research-title">
     <div class="frame">
       <div class="section-head">
-    <h2 id="research-title">研究方向</h2><span class="mono">Research</span>
+    <h2 id="research-title">论文发表</h2><span class="mono">Publication</span>
   </div>
       <div class="research-spread">
         <div>
-          <h3>改一个名字，<br>题目就变难了吗？</h3>
-          <p>已知 x = 3，求 x + 2。把两处 x 都换成 qzvax，答案依然是 5，但模型收到的题目从 11 个 token 增至 17 个。</p>
-          <p>这是一次输入测量。要知道模型是否更容易答错，还需要对照测试。我正在设计同长度、不同命名的题组。</p>
-          <a class="inline" href="/work/tokens/#demo">试试自己的变量名</a>
+          <span class="mono">APSEC 2025 &nbsp; / &nbsp; 第一作者</span>
+          <h3>上百万种配置，<br>先测哪几种？</h3>
+          <p>20 个独立开关就有 1,048,576 种组合。我设计了距离感知贪心采样策略，用有限的测试预算挑选配置。我们再用 Transformer 自编码器学习配置特征，预测其余组合的性能。</p>
+          <a class="inline" href="/work/sampling/#demo">动手选下一个采样点</a>
         </div>
-        <figure class="comparison">
-          <figcaption><span>cl100k_base</span><span>全题长度</span></figcaption>
-          <a href="/work/tokens/?preset=x#demo" aria-label="查看变量 x, 11 tokens">
-            <code><b>x</b></code>
-            <i style="--tokens:11" aria-hidden="true"></i><span>11 tokens</span>
-          </a>
-<a href="/work/tokens/?preset=zxq#demo" aria-label="查看变量 zxq, 13 tokens">
-            <code><b>zx</b><b>q</b></code>
-            <i style="--tokens:13" aria-hidden="true"></i><span>13 tokens</span>
-          </a>
-<a href="/work/tokens/?preset=k9x#demo" aria-label="查看变量 k9x, 15 tokens">
-            <code><b>k</b><b>9</b><b>x</b></code>
-            <i style="--tokens:15" aria-hidden="true"></i><span>15 tokens</span>
-          </a>
-<a href="/work/tokens/?preset=qzvax#demo" aria-label="查看变量 qzvax, 17 tokens">
-            <code><b>q</b><b>z</b><b>v</b><b>ax</b></code>
-            <i style="--tokens:17" aria-hidden="true"></i><span>17 tokens</span>
-          </a>
-          <small>变量出现两次，每多切一段，全题就多两个 token。点任一行查看切分。</small>
-        </figure>
+        <div class="paper-record">
+          <dl class="findings">
+            <div><dt>真实软件系统</dt><dd>6</dd></div>
+            <div><dt>平均相对误差最高降幅</dt><dd>79<span>%</span></dd></div>
+          </dl>
+          <cite>Breaking the Curse of High-Dimensionality: A Transformer-Based Approach to Software Configuration Performance Prediction</cite>
+          <p><strong>Zhengyue Pan</strong>, Mingjie Tu, Shijie Li, Dandan Wang, Jie Chen</p>
+          <p class="source-meta"><time datetime="2025-12-02">2025.12.02</time> · APSEC 2025 · pp. 539–550</p>
+          <div class="proof"><a class="inline" href="https://doi.org/10.1109/APSEC66846.2025.00058">论文 DOI</a>
+          <a class="inline" href="https://openalex.org/W7131254396">查看摘要</a></div>
+        </div>
       </div>
     </div>
   </section>
 <section id="path" class="frame section path" aria-labelledby="path-title">
     <div class="section-head">
-    <h2 id="path-title">个人经历</h2><span class="mono">Experience</span>
+    <h2 id="path-title">学习与实习</h2><span class="mono">Experience</span>
   </div>
     <div class="milestones">
-      <article><span class="mono date now">现在</span>
-        <h3>大模型的符号推理</h3>
-        <p>我在研究一个变量多次出现时，模型如何把名字和数值对应起来。现在从分词入手，设计只替换变量名的对照题。 <a class="inline" href="/writing/changing-names/">实验笔记</a></p>
+      <article><span class="mono date now">2026 – 2029（预计）</span>
+        <div><h3>中国科学院大学</h3><span class="program">中国科学院软件研究所 · 软件工程，学术型研究生</span></div>
+        <p>我在搭建混合推理评测集，想弄清大模型答错题时，问题出在查错了关系、漏掉了属性，还是误解了逻辑条件。 <a class="inline" href="/work/reasoning/">研究项目</a></p>
       </article>
-<article><span class="mono date ">2026.12</span>
-        <h3>中国科学院大学 · 软件与系统安全</h3>
-        <p>跟踪函数调用前后栈与寄存器的变化，结合调试记录完成课程实验报告和演示。</p>
+<article><span class="mono date ">2026.03 – 2026.06</span>
+        <div><h3>杭州博思芯宇科技</h3><span class="program">AI 算法实习生</span></div>
+        <p>参与设计 GPU 多变量时序异常检测模型，开发 Burn-in 测试数据处理管线，并用 MLflow 统一归档模型、参数和指标。 <a class="inline" href="/work/gpu/">实习项目</a></p>
       </article>
-<article><span class="mono date ">2026.11</span>
-        <h3>图形化网络分析工具</h3>
-        <p>把协议字段和 TCP 会话放在同一个窗口里查看。一次筛选数据缺失的问题，让我给状态切换补上了回归测试。 <a class="inline" href="/work/packets/">查看项目</a></p>
-      </article>
-<article><span class="mono date ">2024.03</span>
-        <h3>第一篇博客</h3>
-        <p>用 Hexo 和 GitHub Pages 搭了这个站。第一篇博客只有两句，后来它慢慢成了我摆放实验的地方。 <a class="inline" href="/2024/03/18/hello-world/">读原文</a></p>
+<article><span class="mono date ">2022 – 2026</span>
+        <div><h3>杭州电子科技大学</h3><span class="program">卓越学院（荣誉学院） · 智能计算与数据科学（计算机科学与技术），本科</span></div>
+        <p>本科时做过农作物种植优化，也用 OpenCV 给智能车识别赛道。在软件性能预测研究中，我把注意力放在有限预算下的采样问题上。 <a class="inline" href="/work/sampling/">论文项目</a></p>
       </article>
     </div>
+  </section>
+  <section id="awards" class="frame section awards" aria-labelledby="awards-title">
+    <div class="section-head">
+    <h2 id="awards-title">竞赛与荣誉</h2><span class="mono">Awards</span>
+  </div>
+    <div class="contests">
+      <article>
+        <span class="mono">2024 &nbsp; / &nbsp; 全国大学生数学建模竞赛</span>
+        <h3>本科组全国一等奖 · 全国优秀论文</h3>
+        <p>农产品价格会波动，可种植的土地也有限。我负责建模和编程，用蒙特卡洛方法模拟价格波动，再结合线性规划和贪心算法安排农作物种植。</p>
+        <a class="inline" href="https://www.mcm.edu.cn/upload_cn/node/733/4rFKQqyT96ee1e63dd8d2408e56df8b2ec172125.pdf#page=3">组委会获奖名单 · 第 3 页</a>
+      </article><article>
+        <span class="mono">2025 &nbsp; / &nbsp; 美国大学生数学建模竞赛</span>
+        <h3>Finalist（特等奖提名）</h3>
+        <p>我对 VCDB 中的安全事件做聚类，绘制分布热力图，再用格兰杰因果检验分析政策变化与事件发生的时序关联。</p>
+
+      </article>
+    </div>
+    <ul class="honors"><li>国家奖学金（2025）</li><li>浙江省优秀毕业生（2026）</li><li>校十佳大学生</li><li>浙江省政府奖学金</li></ul>
   </section>
 <section id="engineering" class="frame section engineering" aria-labelledby="engineering-title">
     <div class="section-head">
@@ -224,29 +251,29 @@
   </div>
     <div class="skill-map">
       <div class="branches" role="group" aria-label="查看不同技术方向">
-        <button type="button" data-skill="tokens" aria-pressed="true" aria-controls="skill-tokens">模型与评测<span aria-hidden="true"></span></button><button type="button" data-skill="packets" aria-pressed="false" aria-controls="skill-packets">系统工具<span aria-hidden="true"></span></button><button type="button" data-skill="replay" aria-pressed="false" aria-controls="skill-replay">测试设计<span aria-hidden="true"></span></button><button type="button" data-skill="play" aria-pressed="false" aria-controls="skill-play">创意编程<span aria-hidden="true"></span></button>
+        <button type="button" data-skill="reasoning" aria-pressed="true" aria-controls="skill-reasoning">大模型推理<span aria-hidden="true"></span></button><button type="button" data-skill="sampling" aria-pressed="false" aria-controls="skill-sampling">机器学习<span aria-hidden="true"></span></button><button type="button" data-skill="gpu" aria-pressed="false" aria-controls="skill-gpu">数据与工程<span aria-hidden="true"></span></button><button type="button" data-skill="play" aria-pressed="false" aria-controls="skill-play">创意编程<span aria-hidden="true"></span></button>
         <svg class="wires" viewBox="0 0 120 240" preserveAspectRatio="none" aria-hidden="true">
-          <path data-wire="tokens" d="M0 30 C66 30 46 120 120 120"/><path data-wire="packets" d="M0 90 C66 90 46 120 120 120"/><path data-wire="replay" d="M0 150 C66 150 46 120 120 120"/><path data-wire="play" d="M0 210 C66 210 46 120 120 120"/>
+          <path data-wire="reasoning" d="M0 30 C66 30 46 120 120 120"/><path data-wire="sampling" d="M0 90 C66 90 46 120 120 120"/><path data-wire="gpu" d="M0 150 C66 150 46 120 120 120"/><path data-wire="play" d="M0 210 C66 210 46 120 120 120"/>
         </svg>
       </div>
       <div class="practice">
-        <article class="skill-panel" id="skill-tokens">
-          <span class="mono">Python · tiktoken</span>
-          <h3>把变量名变成可控条件</h3>
-          <p>在同一道题里同时替换变量的定义和引用，比较两套编码的变化。先记录输入差异，再把模型回答留给独立的评测。</p>
-          <a class="inline" href="/work/tokens/">符号切片</a>
+        <article class="skill-panel" id="skill-reasoning">
+          <span class="mono">Python · LangChain · AST</span>
+          <h3>先查关系，再判断条件</h3>
+          <p>把一句话拆成能检查的子问题。先找到与目标相连的实体，再读取属性，最后用量词和逻辑运算判断哪些实体符合要求。</p>
+          <a class="inline" href="/work/reasoning/">图与逻辑推理</a>
         </article>
-<article class="skill-panel" id="skill-packets">
-          <span class="mono">Python · Tkinter · libpcap</span>
-          <h3>把原始数据与视图拆开</h3>
-          <p>读取文件时保留完整记录。用一组固定样本验证协议过滤、搜索恢复和详情清空，防止修复后再次丢数据。</p>
-          <a class="inline" href="/work/packets/">数据包观察器</a>
+<article class="skill-panel" id="skill-sampling">
+          <span class="mono">PyTorch · scikit-learn · Transformer</span>
+          <h3>把测试预算花在哪些配置上？</h3>
+          <p>给一个固定的测量预算，用采样策略挑选配置，再学习高维配置的紧凑表达。用平均相对误差衡量预测与实测之间的偏差。</p>
+          <a class="inline" href="/work/sampling/">软件性能预测</a>
         </article>
-<article class="skill-panel" id="skill-replay">
-          <span class="mono">JavaScript · DOM</span>
-          <h3>给不确定性留一个状态</h3>
-          <p>用可回放的状态变化区分已执行的动作和已经验证的结果。检查点缺少页面证据时，不强行判定成功或失败。</p>
-          <a class="inline" href="/work/replay/">网页测试回放</a>
+<article class="skill-panel" id="skill-gpu">
+          <span class="mono">DCGM · PostgreSQL · MLflow</span>
+          <h3>从原始时序到一次可追溯的训练</h3>
+          <p>把压力测试数据从解析、标准化到入库串起来，将训练参数、指标和模型文件关联到同一次实验。</p>
+          <a class="inline" href="/work/gpu/">GPU 异常检测</a>
         </article>
 <article class="skill-panel" id="skill-play">
           <span class="mono">WebGL · Canvas · SVG</span>
@@ -305,13 +332,29 @@
     </div>
   </section>
 <section id="about" class="frame section about" aria-labelledby="about-title">
-    <div class="section-head">
+    <div class="personal">
+      <div class="section-head">
     <h2 id="about-title">关于我</h2><span class="mono">About me</span>
   </div>
+      <figure class="track">
+        <svg viewBox="0 0 388 184" role="img" aria-label="田径跑道示意图">
+          <rect x="6" y="4" width="376" height="176" rx="88" fill="none" stroke="#c8c7bd"/><rect x="14" y="12" width="360" height="160" rx="80" fill="none" stroke="#c8c7bd"/><rect x="22" y="20" width="344" height="144" rx="72" fill="none" stroke="#c8c7bd"/><rect x="30" y="28" width="328" height="128" rx="64" fill="none" stroke="#c8c7bd"/><rect x="38" y="36" width="312" height="112" rx="56" fill="none" stroke="#c8c7bd"/><rect x="46" y="44" width="296" height="96" rx="48" fill="none" stroke="#c8c7bd"/><rect x="54" y="52" width="280" height="80" rx="40" fill="none" stroke="#c8c7bd"/>
+          <path d="M94 132v48M294 132v48" stroke="currentColor"/>
+          <path class="lap" stroke="#f04b1a" fill="none" stroke-width="6" pathLength="100" stroke-dasharray="100 100" d="M94 160H294a68 68 0 1 0 0-136H94a68 68 0 1 0 0 136"/>
+          <circle cx="94" cy="160" r="5" fill="currentColor"/>
+          <text x="194" y="103" text-anchor="middle" font-size="35" font-weight="650" letter-spacing="-1.5" fill="currentColor">400 m</text>
+        </svg>
+        <figcaption class="track-controls" role="group" aria-label="切换短跑项目">
+          <button type="button" data-distance="100" aria-pressed="false">100 m</button>
+          <button type="button" data-distance="400" aria-pressed="true">400 m</button>
+        </figcaption>
+      </figure>
+    </div>
     <div class="about-text">
-      <p>遇到想不通的问题，我喜欢先把它画出来。</p>
-      <p>分词的边界看不见，我就给每一段涂上颜色。想弄清一次点击改变了什么，我把购物车拆成四帧。有时我也只是好奇，一条曲线沿着自己绕几圈，会变成什么样的海报。</p>
-      <p>欢迎交流大模型评测、AI 应用开发和软件测试。</p>
+      <p>100 米跑直道，400 米跑一圈。</p>
+      <p>本科时我在杭州电子科技大学校田径队练短跑，100 米和 400 米都达到了国家二级运动员水平。我还在杭州亚运会和杭州马拉松做过志愿者。</p>
+      <p>遇到想不通的问题，我喜欢先把它画出来。给分词的边界涂上颜色，或者把采样过程画成一张点图，常常能让我看清下一步该检查哪里。</p>
+      <p>欢迎聊聊大模型推理、机器学习和算法实习。</p>
       <div class="actions">
         <a class="action primary" href="https://github.com/joigy/joigy.github.io/issues/new">在 GitHub 公开交流</a><a class="git" href="https://github.com/joigy" aria-label="GitHub, joigy"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
         <a class="inline" href="/resume/">面试速览</a>

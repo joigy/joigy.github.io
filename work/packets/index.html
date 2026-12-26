@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="数据包观察器 — Joy Pan">
   <meta property="og:description" content="开发图形化网络分析工具，修复离线筛选丢记录的问题，用 9 条样本验证条件切换。">
-  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26c">
+  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan 与朱红色三叶结雕塑">
@@ -20,17 +20,20 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/work/packets/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/work/packets/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/work/packets/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
-  <script defer src="/js/experiments.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
+  <script defer src="/js/experiments.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio case case-packets">
   <a class="skip" href="#main">跳到正文</a>
@@ -50,10 +53,10 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单"><span></span><span></span></button>
     <nav id="navigation" aria-label="主导航">
       <a href="/#work">作品</a>
-        <a href="/#research">研究</a>
+        <a href="/#research">论文</a>
         <a href="/#path">经历</a>
         <a href="/#engineering">技术</a>
-        <a href="/#writing">文章</a>
+        <a href="/#writing">手记</a>
         <a href="/#play">实验室</a>
         <a href="/#about">联系</a>
       <a class="menu-profile" href="/resume/">面试速览</a>
@@ -76,6 +79,7 @@
             <div class="responsibility">
               <h3>我的工作</h3>
               <p>我用 Python、Tkinter 和 libpcap 开发了桌面工具，实现协议解析与 TCP 会话跟踪，并把实时捕获、离线读取和显示筛选的职责拆开。</p>
+
               <span class="tech">Python · Tkinter · libpcap</span>
             </div>
             <div class="proof"><a class="inline jump-demo" href="#demo">体验演示 ↓</a><a class="inline" href="https://github.com/joigy/lab1a">项目源码</a> <a class="inline" href="https://github.com/joigy/lab1a/commit/f42151dfbb00d663476a4291ce4a388ed8bd50f4">修复提交</a> <a class="inline" href="https://github.com/joigy/lab1a/commit/9dfed46b8ae27a67a47f88d3154dee072c5aa3d2">回归测试</a></div>

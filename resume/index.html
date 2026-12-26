@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>面试速览 — Joy Pan</title>
-  <meta name="description" content="AI 研究与应用开发 · 我研究大模型怎样读懂符号，也写工具，追踪程序从哪一步开始跑偏。">
+  <title>潘政跃 · 面试速览 — Joy Pan</title>
+  <meta name="description" content="大模型推理与机器学习 · 我在中国科学院软件研究所读研，研究大模型如何结合图查询和逻辑推理。">
   <meta name="theme-color" content="#f6f5f0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="面试速览 — Joy Pan">
-  <meta property="og:description" content="AI 研究与应用开发 · 我研究大模型怎样读懂符号，也写工具，追踪程序从哪一步开始跑偏。">
-  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26c">
+  <meta property="og:title" content="潘政跃 · 面试速览 — Joy Pan">
+  <meta property="og:description" content="大模型推理与机器学习 · 我在中国科学院软件研究所读研，研究大模型如何结合图查询和逻辑推理。">
+  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan 与朱红色三叶结雕塑">
@@ -20,16 +20,19 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/resume/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/resume/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/resume/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio resume">
   <a class="skip" href="#main">跳到正文</a>
@@ -49,10 +52,10 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单"><span></span><span></span></button>
     <nav id="navigation" aria-label="主导航">
       <a href="/#work">作品</a>
-        <a href="/#research">研究</a>
+        <a href="/#research">论文</a>
         <a href="/#path">经历</a>
         <a href="/#engineering">技术</a>
-        <a href="/#writing">文章</a>
+        <a href="/#writing">手记</a>
         <a href="/#play">实验室</a>
         <a href="/#about">联系</a>
       <a class="menu-profile" href="/resume/">面试速览</a>
@@ -68,14 +71,14 @@
       <a class="inline" href="/">浏览完整作品集</a>
       <div class="actions">
         <button type="button" class="print-cv inline">打印</button>
-        <a class="action outline" href="/output/pdf/joy-pan-zh.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>下载简历</a>
+        <a class="action outline" href="/output/pdf/joy-pan-zh.pdf?v=26-12-26d" download><svg aria-hidden="true"><use href="#download"/></svg>下载简历</a>
       </div>
     </div>
     <article class="cv">
       <header class="cv-mast">
         <div>
-          <h1>潘政跃 <span>Joy Pan</span></h1>
-          <p>AI 研究与应用开发</p>
+          <h1>潘政跃 <span>Zhengyue Pan</span></h1>
+          <p>大模型推理与机器学习</p>
         </div>
         <div class="cv-links">
           <a href="https://joigy.github.io/">joigy.github.io</a>
@@ -83,57 +86,66 @@
           <a href="https://github.com/joigy/joigy.github.io/issues/new" class="inline">GitHub 公开交流</a>
         </div>
       </header>
-      <section>
-        <h2>研究方向</h2>
-        <p>关注大语言模型的符号推理与变量绑定。通过设计等价问题，观察不同变量名的分词差异，探索如何把输入变化与回答错误区分开。</p>
+      <section class="cv-education">
+        <h2>教育背景</h2>
+        <div class="cv-item">
+          <div class="cv-title"><h3>中国科学院大学</h3><span>2026 – 2029（预计）</span></div>
+          <p>中国科学院软件研究所 · 软件工程，学术型研究生</p>
+        </div><div class="cv-item">
+          <div class="cv-title"><h3>杭州电子科技大学</h3><span>2022 – 2026</span></div>
+          <p>卓越学院（荣誉学院） · 智能计算与数据科学（计算机科学与技术），本科</p>
+        </div>
       </section>
       <section class="cv-work">
-        <h2>代表项目</h2>
+        <h2>科研与项目</h2>
         <div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="https://joigy.github.io/work/tokens/">符号切片</a></h3>
-            <span>Python · tiktoken · JavaScript</span>
-          </div>
-          <p>在浏览器中实现 cl100k_base 与 o200k_base 的分词对照实验。固定算式并替换变量名，使用 254 个不同的名字验证切分和全题长度，508 组结果均与 Python 版 tiktoken 一致。</p>
-          <div class="cv-evidence">
-            <a class="inline" href="https://joigy.github.io/work/tokens/#demo">体验演示</a>
-            <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/tokens.js">实验实现</a> <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/_portfolio/check.cjs">对照测试</a>
-          </div>
-        </div><div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="https://joigy.github.io/work/packets/">数据包观察器</a></h3>
-            <span>Python · Tkinter · libpcap</span>
-          </div>
-          <p>实现协议解析、TCP 会话跟踪和离线筛选。修复导入时误用实时过滤条件、刷新后仍显示旧详情的问题。为 9 条样本编写协议切换与关键词搜索回归测试。</p>
-          <div class="cv-evidence">
-            <a class="inline" href="https://joigy.github.io/work/packets/#demo">体验演示</a>
-            <a class="inline" href="https://github.com/joigy/lab1a">项目源码</a> <a class="inline" href="https://github.com/joigy/lab1a/commit/f42151dfbb00d663476a4291ce4a388ed8bd50f4">修复提交</a> <a class="inline" href="https://github.com/joigy/lab1a/commit/9dfed46b8ae27a67a47f88d3154dee072c5aa3d2">回归测试</a>
-          </div>
-        </div><div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="https://joigy.github.io/work/replay/">网页测试回放</a></h3>
-            <span>JavaScript · DOM · State machine</span>
-          </div>
-          <p>根据开源 WebTest Agent 的购物车任务，独立制作本站的前端交互回放。区分编辑态与已保存状态，演示通过、失败和证据不足三条路径。</p>
-          <div class="cv-evidence">
-            <a class="inline" href="https://joigy.github.io/work/replay/#demo">体验演示</a>
-            <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/experiments.js">本站回放实现</a> <a class="inline" href="https://github.com/yuanjz22/webtest-agent">原项目与作者</a>
-          </div>
-        </div>
+    <div class="cv-title">
+      <h3><a href="https://joigy.github.io/work/reasoning/">大模型的图查询与一阶逻辑混合推理</a></h3>
+      <span>研究生科研项目</span>
+    </div>
+    <p>构建混合推理评测集。用 LangChain 拆解复杂查询，提取关系谓词、属性谓词与逻辑算子，根据抽象语法树（AST）将子问题转换为图查询或一阶逻辑表达式。</p>
+    <div class="cv-evidence">
+      <a class="inline" href="https://joigy.github.io/work/reasoning/#demo">交互示例</a>
+      <span>Python · LangChain · AST</span>
+    </div>
+  </div><div class="cv-item">
+    <div class="cv-title">
+      <h3><a href="https://joigy.github.io/work/sampling/">基于 Transformer 的高维软件配置性能预测</a></h3>
+      <span>APSEC 2025 · 第一作者</span>
+    </div>
+    <p>设计距离感知贪心采样策略（DAGS），结合 Transformer 自编码器（FTA）与模糊推理预测性能。在 6 个真实可配置软件系统上评测，平均相对误差（MRE）较对照方法最高降低 79%。</p>
+    <div class="cv-evidence">
+      <a class="inline" href="https://joigy.github.io/work/sampling/#demo">交互示例</a>
+      <a class="inline" href="https://doi.org/10.1109/APSEC66846.2025.00058">论文 DOI</a><span>Transformer · FTA · DAGS</span>
+    </div>
+  </div>
       </section>
-      <section class="cv-education">
-        <h2>课程与实践</h2>
-        <div class="cv-title">
-          <h3>中国科学院大学 · 软件与系统安全</h3>
-          <span>2026.12</span>
-        </div>
-        <p>跟踪函数调用前后栈与寄存器的变化，结合调试记录完成课程实验报告和演示。</p>
+      <section class="cv-work">
+        <h2>实习经历</h2>
+        <div class="cv-item">
+    <div class="cv-title">
+      <h3><a href="https://joigy.github.io/work/gpu/">杭州博思芯宇科技 · AI 算法实习生</a></h3>
+      <span>2026.03 – 2026.06</span>
+    </div>
+    <p>参与设计 GPU 时序异常检测模型，用堆叠 LSTM 分通道处理物理量与工况，改进多维异常评分。开发 Burn-in 测试的 DCGM 数据管线，用 MLflow 归档参数、指标和模型。</p>
+    <div class="cv-evidence">
+      <a class="inline" href="https://joigy.github.io/work/gpu/#demo">交互示例</a>
+      <span>PyTorch · LSTM · DCGM · MLflow</span>
+    </div>
+  </div>
+      </section>
+      <section class="cv-awards">
+        <h2>竞赛与荣誉</h2>
+        <p><a class="inline" href="https://www.mcm.edu.cn/upload_cn/node/733/4rFKQqyT96ee1e63dd8d2408e56df8b2ec172125.pdf#page=3">2024 全国大学生数学建模竞赛本科组全国一等奖</a> · 全国优秀论文</p>
+        <p class="cv-contest">负责建模和编程，用蒙特卡洛模拟价格波动，结合线性规划与贪心算法制定种植方案。</p>
+        <p>2025 美国大学生数学建模竞赛 · Finalist（特等奖提名）</p>
+        <p class="cv-contest">对 VCDB 安全事件聚类，绘制热力图，用格兰杰因果检验分析政策变化与事件发生的时序关联。</p>
+        <p>国家奖学金（2025） · 浙江省优秀毕业生（2026） · 校十佳大学生 · 浙江省政府奖学金</p>
       </section>
       <section class="cv-skills">
-        <h2>技术能力</h2>
-        <p>研究与开发 &nbsp; Python · tiktoken · Tkinter · libpcap · unittest</p>
-        <p>前端与可视化 &nbsp; JavaScript · HTML / CSS · WebGL · Canvas · SVG</p>
-        <div class="cv-evidence"><a class="inline" href="https://joigy.github.io/#top">交互雕塑</a><a class="inline" href="https://joigy.github.io/#play">文字生成海报</a></div>
+        <h2>技能与个人经历</h2>
+        <p>Python · C · PyTorch · scikit-learn · LangChain · MLflow · PostgreSQL · Git</p>
+        <p>大学英语六级 · 校田径队（100 米、400 米） · 杭州亚运会志愿者</p>
       </section>
       <div class="cv-end"><span><svg aria-hidden="true"><use href="#mark"/></svg> JOIGY</span><a href="https://joigy.github.io/#writing">技术手记与研究资料</a></div>
     </article>

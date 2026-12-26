@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://joigy.github.io/</loc></url>
+  <url><loc>https://joigy.github.io/work/reasoning/</loc></url>
+  <url><loc>https://joigy.github.io/work/sampling/</loc></url>
+  <url><loc>https://joigy.github.io/work/gpu/</loc></url>
   <url><loc>https://joigy.github.io/work/tokens/</loc></url>
   <url><loc>https://joigy.github.io/work/packets/</loc></url>
   <url><loc>https://joigy.github.io/work/replay/</loc></url>
@@ -9,6 +12,9 @@
   <url><loc>https://joigy.github.io/writing/missing-evidence/</loc></url>
   <url><loc>https://joigy.github.io/resume/</loc></url>
   <url><loc>https://joigy.github.io/en/</loc></url>
+  <url><loc>https://joigy.github.io/en/work/reasoning/</loc></url>
+  <url><loc>https://joigy.github.io/en/work/sampling/</loc></url>
+  <url><loc>https://joigy.github.io/en/work/gpu/</loc></url>
   <url><loc>https://joigy.github.io/en/work/tokens/</loc></url>
   <url><loc>https://joigy.github.io/en/work/packets/</loc></url>
   <url><loc>https://joigy.github.io/en/work/replay/</loc></url>

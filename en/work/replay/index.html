@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Web test replay — Joy Pan">
   <meta property="og:description" content="A step-by-step cart replay. The same edit can lead to a pass, a failure or an inconclusive result.">
-  <meta property="og:image" content="https://joigy.github.io/img/cover-en.jpg?v=26-12-26c">
+  <meta property="og:image" content="https://joigy.github.io/img/cover-en.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan and a vermilion trefoil sculpture">
@@ -20,17 +20,20 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/work/replay/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/work/replay/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/work/replay/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/en/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
-  <script defer src="/js/experiments.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
+  <script defer src="/js/experiments.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio case case-replay">
   <a class="skip" href="#main">Skip to content</a>
@@ -50,7 +53,7 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
     <nav id="navigation" aria-label="Main">
       <a href="/en/#work">Work</a>
-        <a href="/en/#research">Research</a>
+        <a href="/en/#research">Publication</a>
         <a href="/en/#path">Experience</a>
         <a href="/en/#engineering">Skills</a>
         <a href="/en/#writing">Writing</a>
@@ -76,6 +79,7 @@
             <div class="responsibility">
               <h3>My work</h3>
               <p>The cart task comes from WebTest Agent by yuanjz22. I built the local replay, three outcomes and step-by-step evidence display for this site. It runs without a live agent or shop.</p>
+
               <span class="tech">JavaScript · DOM · State machine</span>
             </div>
             <div class="proof"><a class="inline jump-demo" href="#demo">Try demo ↓</a><a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/experiments.js">My replay code</a> <a class="inline" href="https://github.com/yuanjz22/webtest-agent">Original project</a></div>
@@ -105,7 +109,7 @@
       </article>
       <div class="related">
         <a href="/en/writing/missing-evidence/"><span class="mono">Read the note</span><strong>Why leave room for an inconclusive result?</strong></a>
-        <a href="/en/work/tokens/"><span class="mono">Next project</span><strong>Token slices</strong></a>
+        <a href="/en/work/reasoning/"><span class="mono">Next project</span><strong>Graph & logic</strong></a>
       </div>
     </div>
   </main>

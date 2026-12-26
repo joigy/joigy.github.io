@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joy Pan — AI research, software and creative code</title>
-  <meta name="description" content="I study how language models read symbols and build tools to find the step where a program goes off track.">
+  <title>Zhengyue (Joy) Pan — LLM reasoning and machine learning</title>
+  <meta name="description" content="I’m a graduate student at the Institute of Software, Chinese Academy of Sciences. I study how LLMs combine graph queries with logic. First author at APSEC 2025. Previous work on GPU anomaly detection.">
   <meta name="theme-color" content="#f6f5f0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Joy Pan — AI research, software and creative code">
-  <meta property="og:description" content="I study how language models read symbols and build tools to find the step where a program goes off track.">
-  <meta property="og:image" content="https://joigy.github.io/img/cover-en.jpg?v=26-12-26c">
+  <meta property="og:title" content="Zhengyue (Joy) Pan — LLM reasoning and machine learning">
+  <meta property="og:description" content="I’m a graduate student at the Institute of Software, Chinese Academy of Sciences. I study how LLMs combine graph queries with logic. First author at APSEC 2025. Previous work on GPU anomaly detection.">
+  <meta property="og:image" content="https://joigy.github.io/img/cover-en.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan and a vermilion trefoil sculpture">
@@ -20,18 +20,21 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/en/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Zhengyue Pan","alternateName":["Joy Pan","潘政跃"],"url":"https://joigy.github.io/en/","sameAs":["https://github.com/joigy"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Hangzhou Dianzi University"},"affiliation":[{"@type":"Organization","name":"University of Chinese Academy of Sciences"},{"@type":"Organization","name":"Institute of Software, Chinese Academy of Sciences"}]}</script>
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
-  <script defer src="/js/sculpture.js?v=26-12-26c"></script>
-  <script defer src="/js/playground.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
+  <script defer src="/js/sculpture.js?v=26-12-26d"></script>
+  <script defer src="/js/playground.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio home">
   <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +54,7 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
     <nav id="navigation" aria-label="Main">
       <a href="/en/#work">Work</a>
-        <a href="/en/#research">Research</a>
+        <a href="/en/#research">Publication</a>
         <a href="/en/#path">Experience</a>
         <a href="/en/#engineering">Skills</a>
         <a href="/en/#writing">Writing</a>
@@ -88,10 +91,15 @@
           </svg>
         </h1>
         <div class="bio">
-          <p class="role">Joy Pan<span aria-hidden="true"> / </span>AI research & application development</p>
-          <p>I study how language models read symbols and build tools to find the step where a program goes off track.</p>
+          <p class="role">Zhengyue Pan<span aria-hidden="true"> / </span>LLM reasoning & machine learning</p>
+          <p>I’m a graduate student at the Institute of Software, Chinese Academy of Sciences. I study how LLMs combine graph queries with logic.</p>
+          <div class="highlights" role="group" aria-label="Highlights">
+            <a href="#research">APSEC first author</a>
+            <a href="/en/work/gpu/">AI intern</a>
+            <a href="#awards">CUMCM 1st</a>
+          </div>
         </div>
-        <div class="actions"><a class="action primary" href="/en/resume/">Quick profile</a><a class="action outline" href="/output/pdf/joy-pan-en.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Résumé PDF</a></div>
+        <div class="actions"><a class="action primary" href="/en/resume/">Quick profile</a><a class="action outline" href="/output/pdf/joy-pan-en.pdf?v=26-12-26d" download><svg aria-hidden="true"><use href="#download"/></svg>Résumé PDF</a></div>
       </div>
       <figure class="stage" aria-label="Interactive generative sculpture">
         <div class="artboard">
@@ -126,72 +134,76 @@
   </div>
     <div class="works">
       <article>
-        <a class="work-link" href="/en/work/tokens/">
+        <a class="work-link" href="/en/work/reasoning/">
           <span class="work-cover">
-            <img src="/img/tokens.svg" width="600" height="484" alt="">
+            <img src="/img/reasoning.svg" width="600" height="484" alt="">
             <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
           </span>
-          <div class="work-info"><h3>Token slices</h3><span class="mono">LLM research</span></div>
-          <p>One equation, 11 or 17 tokens. Rename the variable and compare the input across two tokenizers.</p>
-          <span class="tech">Python · tiktoken · JavaScript</span>
+          <div class="work-info"><h3>Graph & logic</h3><span class="mono">LLM research</span></div>
+          <p>One word can change the answer. I break a question into graph lookups and logical tests that can be checked individually.</p>
+          <span class="tech">Python · LangChain · AST</span>
         </a>
       </article>
       <article>
-        <a class="work-link" href="/en/work/packets/">
+        <a class="work-link" href="/en/work/sampling/">
           <span class="work-cover">
-            <img src="/img/packets.svg" width="600" height="484" alt="">
+            <img src="/img/sampling.svg" width="600" height="484" alt="">
             <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
           </span>
-          <div class="work-info"><h3>Packet viewer</h3><span class="mono">Developer tools</span></div>
-          <p>A desktop network viewer. I fixed a filter that lost records and covered the bug with a nine-packet fixture.</p>
-          <span class="tech">Python · Tkinter · libpcap</span>
+          <div class="work-info"><h3>Performance prediction</h3><span class="mono">APSEC 2025 · First author</span></div>
+          <p>When testing every configuration is too expensive, which ones should we measure first? I studied sampling and prediction together.</p>
+          <span class="tech">Transformer · FTA · DAGS</span>
         </a>
       </article>
       <article>
-        <a class="work-link" href="/en/work/replay/">
+        <a class="work-link" href="/en/work/gpu/">
           <span class="work-cover">
-            <img src="/img/replay.svg" width="600" height="484" alt="">
+            <img src="/img/gpu.svg" width="600" height="484" alt="">
             <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
           </span>
-          <div class="work-info"><h3>Web test replay</h3><span class="mono">Agent evaluation</span></div>
-          <p>A step-by-step cart replay. The same edit can lead to a pass, a failure or an inconclusive result.</p>
-          <span class="tech">JavaScript · DOM · State machine</span>
+          <div class="work-info"><h3>GPU anomaly detection</h3><span class="mono">AI internship</span></div>
+          <p>A healthy GPU signal can jump when the load changes. I helped design a model that uses workload data to interpret those shifts.</p>
+          <span class="tech">PyTorch · LSTM · DCGM · MLflow</span>
         </a>
       </article>
+    </div>
+    <div class="more-work">
+      <h3>More experiments</h3>
+      <a class="work-link" href="/en/work/tokens/">
+        <img src="/img/tokens.svg" width="72" height="58" alt="">
+        <span>Token slices</span>
+      </a><a class="work-link" href="/en/work/packets/">
+        <img src="/img/packets.svg" width="72" height="58" alt="">
+        <span>Packet viewer</span>
+      </a><a class="work-link" href="/en/work/replay/">
+        <img src="/img/replay.svg" width="72" height="58" alt="">
+        <span>Web test replay</span>
+      </a>
     </div>
   </section>
 <section class="research section" id="research" aria-labelledby="research-title">
     <div class="frame">
       <div class="section-head">
-    <h2 id="research-title">Research</h2>
+    <h2 id="research-title">Publication</h2>
   </div>
       <div class="research-spread">
         <div>
-          <h3>Can a different name<br>make a problem harder?</h3>
-          <p>Given x = 3, what is x + 2? Replace both occurrences of x with qzvax. The answer stays 5, yet the input grows from 11 to 17 tokens.</p>
-          <p>This measures the input. To find out whether error rates change, I am designing matched problems that vary the names while keeping token counts equal.</p>
-          <a class="inline" href="/en/work/tokens/#demo">Try your own variable name</a>
+          <span class="mono">APSEC 2025 &nbsp; / &nbsp; First author</span>
+          <h3>A million configurations.<br>Which to test first?</h3>
+          <p>Just 20 switches allow 1,048,576 combinations. I designed a distance-aware greedy strategy to choose configurations within a test budget. We then used a Transformer autoencoder to learn features for performance prediction.</p>
+          <a class="inline" href="/en/work/sampling/#demo">Choose the next sample</a>
         </div>
-        <figure class="comparison">
-          <figcaption><span>cl100k_base</span><span>Prompt length</span></figcaption>
-          <a href="/en/work/tokens/?preset=x#demo" aria-label="Inspect x, 11 tokens">
-            <code><b>x</b></code>
-            <i style="--tokens:11" aria-hidden="true"></i><span>11 tokens</span>
-          </a>
-<a href="/en/work/tokens/?preset=zxq#demo" aria-label="Inspect zxq, 13 tokens">
-            <code><b>zx</b><b>q</b></code>
-            <i style="--tokens:13" aria-hidden="true"></i><span>13 tokens</span>
-          </a>
-<a href="/en/work/tokens/?preset=k9x#demo" aria-label="Inspect k9x, 15 tokens">
-            <code><b>k</b><b>9</b><b>x</b></code>
-            <i style="--tokens:15" aria-hidden="true"></i><span>15 tokens</span>
-          </a>
-<a href="/en/work/tokens/?preset=qzvax#demo" aria-label="Inspect qzvax, 17 tokens">
-            <code><b>q</b><b>z</b><b>v</b><b>ax</b></code>
-            <i style="--tokens:17" aria-hidden="true"></i><span>17 tokens</span>
-          </a>
-          <small>Each extra piece adds two tokens because the name appears twice. Select a row to inspect it.</small>
-        </figure>
+        <div class="paper-record">
+          <dl class="findings">
+            <div><dt>Real software systems</dt><dd>6</dd></div>
+            <div><dt>Maximum reduction in MRE</dt><dd>79<span>%</span></dd></div>
+          </dl>
+          <cite>Breaking the Curse of High-Dimensionality: A Transformer-Based Approach to Software Configuration Performance Prediction</cite>
+          <p><strong>Zhengyue Pan</strong>, Mingjie Tu, Shijie Li, Dandan Wang, Jie Chen</p>
+          <p class="source-meta"><time datetime="2025-12-02">2025.12.02</time> · APSEC 2025 · pp. 539–550</p>
+          <div class="proof"><a class="inline" href="https://doi.org/10.1109/APSEC66846.2025.00058">Paper DOI</a>
+          <a class="inline" href="https://openalex.org/W7131254396">Read abstract</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -200,23 +212,38 @@
     <h2 id="path-title">Experience</h2>
   </div>
     <div class="milestones">
-      <article><span class="mono date now">Now</span>
-        <h3>Symbolic reasoning in language models</h3>
-        <p>I study how models keep a repeated name paired with its value. My current work starts with tokenization and matched problems that differ only in the names. <a class="inline" href="/en/writing/changing-names/">Research note</a></p>
+      <article><span class="mono date now">2026 – 2029 (expected)</span>
+        <div><h3>University of Chinese Academy of Sciences</h3><span class="program">Institute of Software, Chinese Academy of Sciences · Graduate student in Software Engineering</span></div>
+        <p>I’m building a benchmark to trace errors in mixed reasoning. Did the model follow the wrong edge, miss an attribute or misread a logical condition? <a class="inline" href="/en/work/reasoning/">My research</a></p>
       </article>
-<article><span class="mono date ">2026.12</span>
-        <h3>University of Chinese Academy of Sciences</h3>
-        <p>In the Software and System Security course lab, I traced stack and register changes through function calls and documented them in a report and demo.</p>
+<article><span class="mono date ">Mar – Jun 2026</span>
+        <div><h3>Hangzhou Bosi Xinyu Technology</h3><span class="program">AI Algorithm Intern</span></div>
+        <p>I worked on multivariate GPU anomaly detection, built a pipeline for burn-in tests and used MLflow to archive models, parameters and metrics. <a class="inline" href="/en/work/gpu/">Internship project</a></p>
       </article>
-<article><span class="mono date ">2026.11</span>
-        <h3>Desktop network viewer</h3>
-        <p>I put protocol fields and TCP streams in one window. A missing-records bug led me to write regression tests around changes in filter state. <a class="inline" href="/en/work/packets/">View project</a></p>
-      </article>
-<article><span class="mono date ">2024.03</span>
-        <h3>First blog post</h3>
-        <p>I started this site with Hexo and GitHub Pages. What began with a two-line post has become a place for my experiments. <a class="inline" href="/2024/03/18/hello-world/">Original post (中文)</a></p>
+<article><span class="mono date ">2022 – 2026</span>
+        <div><h3>Hangzhou Dianzi University</h3><span class="program">Honors College · Undergraduate studies in Intelligent Computing and Data Science (Computer Science and Technology)</span></div>
+        <p>I modeled crop plans and used OpenCV to detect a track for an autonomous car. My software performance research focused on sampling under a limited test budget. <a class="inline" href="/en/work/sampling/">My paper</a></p>
       </article>
     </div>
+  </section>
+  <section id="awards" class="frame section awards" aria-labelledby="awards-title">
+    <div class="section-head">
+    <h2 id="awards-title">Awards</h2>
+  </div>
+    <div class="contests">
+      <article>
+        <span class="mono">2024 &nbsp; / &nbsp; China Undergraduate Mathematical Contest in Modeling</span>
+        <h3>National First Prize · Outstanding Paper</h3>
+        <p>I built and coded a crop planning model. Monte Carlo simulations represented price fluctuations, and linear programming and a greedy algorithm produced planting plans under land-use constraints.</p>
+        <a class="inline" href="https://www.mcm.edu.cn/upload_cn/node/733/4rFKQqyT96ee1e63dd8d2408e56df8b2ec172125.pdf#page=3">Official results · p. 3 (PDF)</a>
+      </article><article>
+        <span class="mono">2025 &nbsp; / &nbsp; COMAP Mathematical Modeling Contest (MCM/ICM)</span>
+        <h3>Finalist</h3>
+        <p>I clustered security incidents from the VCDB dataset, mapped their distribution and used Granger causality tests to examine temporal associations with policy changes.</p>
+
+      </article>
+    </div>
+    <ul class="honors"><li>National Scholarship (2025)</li><li>Outstanding Graduate of Zhejiang Province (2026)</li><li>HDU Top Ten Student</li><li>Zhejiang Provincial Government Scholarship</li></ul>
   </section>
 <section id="engineering" class="frame section engineering" aria-labelledby="engineering-title">
     <div class="section-head">
@@ -224,29 +251,29 @@
   </div>
     <div class="skill-map">
       <div class="branches" role="group" aria-label="Explore a discipline">
-        <button type="button" data-skill="tokens" aria-pressed="true" aria-controls="skill-tokens">Model evaluation<span aria-hidden="true"></span></button><button type="button" data-skill="packets" aria-pressed="false" aria-controls="skill-packets">Systems tools<span aria-hidden="true"></span></button><button type="button" data-skill="replay" aria-pressed="false" aria-controls="skill-replay">Test design<span aria-hidden="true"></span></button><button type="button" data-skill="play" aria-pressed="false" aria-controls="skill-play">Creative coding<span aria-hidden="true"></span></button>
+        <button type="button" data-skill="reasoning" aria-pressed="true" aria-controls="skill-reasoning">LLM reasoning<span aria-hidden="true"></span></button><button type="button" data-skill="sampling" aria-pressed="false" aria-controls="skill-sampling">Machine learning<span aria-hidden="true"></span></button><button type="button" data-skill="gpu" aria-pressed="false" aria-controls="skill-gpu">Data engineering<span aria-hidden="true"></span></button><button type="button" data-skill="play" aria-pressed="false" aria-controls="skill-play">Creative coding<span aria-hidden="true"></span></button>
         <svg class="wires" viewBox="0 0 120 240" preserveAspectRatio="none" aria-hidden="true">
-          <path data-wire="tokens" d="M0 30 C66 30 46 120 120 120"/><path data-wire="packets" d="M0 90 C66 90 46 120 120 120"/><path data-wire="replay" d="M0 150 C66 150 46 120 120 120"/><path data-wire="play" d="M0 210 C66 210 46 120 120 120"/>
+          <path data-wire="reasoning" d="M0 30 C66 30 46 120 120 120"/><path data-wire="sampling" d="M0 90 C66 90 46 120 120 120"/><path data-wire="gpu" d="M0 150 C66 150 46 120 120 120"/><path data-wire="play" d="M0 210 C66 210 46 120 120 120"/>
         </svg>
       </div>
       <div class="practice">
-        <article class="skill-panel" id="skill-tokens">
-          <span class="mono">Python · tiktoken</span>
-          <h3>Isolate one variable</h3>
-          <p>Rename both occurrences in a fixed equation. Compare encodings first, then evaluate model answers separately.</p>
-          <a class="inline" href="/en/work/tokens/">Token slices</a>
+        <article class="skill-panel" id="skill-reasoning">
+          <span class="mono">Python · LangChain · AST</span>
+          <h3>Find the relation, then test the rule</h3>
+          <p>Break a question into checkable parts. Look up related entities, retrieve their attributes, then apply quantifiers to decide which ones qualify.</p>
+          <a class="inline" href="/en/work/reasoning/">Graph & logic</a>
         </article>
-<article class="skill-panel" id="skill-packets">
-          <span class="mono">Python · Tkinter · libpcap</span>
-          <h3>Separate data from its view</h3>
-          <p>Keep the original records at import. A fixed fixture checks filtering, clearing a query and removing stale details.</p>
-          <a class="inline" href="/en/work/packets/">Packet viewer</a>
+<article class="skill-panel" id="skill-sampling">
+          <span class="mono">PyTorch · scikit-learn · Transformer</span>
+          <h3>Where should the test budget go?</h3>
+          <p>Choose configurations within a fixed measurement budget, learn a compact representation and compare predictions to real measurements using mean relative error.</p>
+          <a class="inline" href="/en/work/sampling/">Performance prediction</a>
         </article>
-<article class="skill-panel" id="skill-replay">
-          <span class="mono">JavaScript · DOM</span>
-          <h3>Represent uncertainty explicitly</h3>
-          <p>Represent actions and confirmed outcomes as separate states. A missing observation should not silently turn into a pass or a failure.</p>
-          <a class="inline" href="/en/work/replay/">Web test replay</a>
+<article class="skill-panel" id="skill-gpu">
+          <span class="mono">DCGM · PostgreSQL · MLflow</span>
+          <h3>From raw signals to a traceable run</h3>
+          <p>Connect parsing, normalization and storage for stress-test data. Keep parameters, metrics and model artifacts together for each training run.</p>
+          <a class="inline" href="/en/work/gpu/">GPU anomaly detection</a>
         </article>
 <article class="skill-panel" id="skill-play">
           <span class="mono">WebGL · Canvas · SVG</span>
@@ -305,13 +332,29 @@
     </div>
   </section>
 <section id="about" class="frame section about" aria-labelledby="about-title">
-    <div class="section-head">
+    <div class="personal">
+      <div class="section-head">
     <h2 id="about-title">About me</h2>
   </div>
+      <figure class="track">
+        <svg viewBox="0 0 388 184" role="img" aria-label="An illustration of a running track">
+          <rect x="6" y="4" width="376" height="176" rx="88" fill="none" stroke="#c8c7bd"/><rect x="14" y="12" width="360" height="160" rx="80" fill="none" stroke="#c8c7bd"/><rect x="22" y="20" width="344" height="144" rx="72" fill="none" stroke="#c8c7bd"/><rect x="30" y="28" width="328" height="128" rx="64" fill="none" stroke="#c8c7bd"/><rect x="38" y="36" width="312" height="112" rx="56" fill="none" stroke="#c8c7bd"/><rect x="46" y="44" width="296" height="96" rx="48" fill="none" stroke="#c8c7bd"/><rect x="54" y="52" width="280" height="80" rx="40" fill="none" stroke="#c8c7bd"/>
+          <path d="M94 132v48M294 132v48" stroke="currentColor"/>
+          <path class="lap" stroke="#f04b1a" fill="none" stroke-width="6" pathLength="100" stroke-dasharray="100 100" d="M94 160H294a68 68 0 1 0 0-136H94a68 68 0 1 0 0 136"/>
+          <circle cx="94" cy="160" r="5" fill="currentColor"/>
+          <text x="194" y="103" text-anchor="middle" font-size="35" font-weight="650" letter-spacing="-1.5" fill="currentColor">400 m</text>
+        </svg>
+        <figcaption class="track-controls" role="group" aria-label="Sprint distance">
+          <button type="button" data-distance="100" aria-pressed="false">100 m</button>
+          <button type="button" data-distance="400" aria-pressed="true">400 m</button>
+        </figcaption>
+      </figure>
+    </div>
     <div class="about-text">
-      <p>When a problem gets hard to untangle, I start by drawing it.</p>
-      <p>I color each piece of a tokenized name so I can see the boundaries. To find out what one click changed, I break a cart test into four frames. Sometimes I just want to see what kind of print a curve can make when it loops back on itself.</p>
-      <p>I welcome conversations about LLM evaluation, AI applications and software testing.</p>
+      <p>My two races were the 100 and the 400.</p>
+      <p>I competed for Hangzhou Dianzi University and met China’s Grade II athlete standards in both events. I also volunteered at the Hangzhou Asian Games and Hangzhou Marathon.</p>
+      <p>When I get stuck, I draw the problem. Coloring token boundaries or plotting a sampling decision often tells me what to check next.</p>
+      <p>I’d be glad to talk about LLM reasoning, machine learning and internship opportunities.</p>
       <div class="actions">
         <a class="action primary" href="https://github.com/joigy/joigy.github.io/issues/new">Start a public discussion</a><a class="git" href="https://github.com/joigy" aria-label="GitHub, joigy"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
         <a class="inline" href="/en/resume/">Quick profile</a>

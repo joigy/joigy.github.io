@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quick profile — Joy Pan</title>
-  <meta name="description" content="AI research &amp; application development · I study how language models read symbols and build tools to find the step where a program goes off track.">
+  <title>Zhengyue Pan · Quick profile — Joy Pan</title>
+  <meta name="description" content="LLM reasoning &amp; machine learning · I’m a graduate student at the Institute of Software, Chinese Academy of Sciences. I study how LLMs combine graph queries with logic.">
   <meta name="theme-color" content="#f6f5f0">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Quick profile — Joy Pan">
-  <meta property="og:description" content="AI research &amp; application development · I study how language models read symbols and build tools to find the step where a program goes off track.">
-  <meta property="og:image" content="https://joigy.github.io/img/cover-en.jpg?v=26-12-26c">
+  <meta property="og:title" content="Zhengyue Pan · Quick profile — Joy Pan">
+  <meta property="og:description" content="LLM reasoning &amp; machine learning · I’m a graduate student at the Institute of Software, Chinese Academy of Sciences. I study how LLMs combine graph queries with logic.">
+  <meta property="og:image" content="https://joigy.github.io/img/cover-en.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan and a vermilion trefoil sculpture">
@@ -20,16 +20,19 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/resume/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/resume/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/resume/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/en/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio resume">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +52,7 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
     <nav id="navigation" aria-label="Main">
       <a href="/en/#work">Work</a>
-        <a href="/en/#research">Research</a>
+        <a href="/en/#research">Publication</a>
         <a href="/en/#path">Experience</a>
         <a href="/en/#engineering">Skills</a>
         <a href="/en/#writing">Writing</a>
@@ -68,14 +71,14 @@
       <a class="inline" href="/en/">Browse portfolio</a>
       <div class="actions">
         <button type="button" class="print-cv inline">Print</button>
-        <a class="action outline" href="/output/pdf/joy-pan-en.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Résumé PDF</a>
+        <a class="action outline" href="/output/pdf/joy-pan-en.pdf?v=26-12-26d" download><svg aria-hidden="true"><use href="#download"/></svg>Résumé PDF</a>
       </div>
     </div>
     <article class="cv">
       <header class="cv-mast">
         <div>
-          <h1>Joy Pan <span>潘政跃</span></h1>
-          <p>AI research & application development</p>
+          <h1>Zhengyue Pan <span>潘政跃</span></h1>
+          <p>LLM reasoning & machine learning</p>
         </div>
         <div class="cv-links">
           <a href="https://joigy.github.io/en/">joigy.github.io/en</a>
@@ -83,57 +86,66 @@
           <a href="https://github.com/joigy/joigy.github.io/issues/new" class="inline">Contact via GitHub Issues</a>
         </div>
       </header>
-      <section>
-        <h2>Research focus</h2>
-        <p>I study symbolic reasoning and variable binding in language models. I design matched problems to separate changes in tokenization from errors in model answers.</p>
+      <section class="cv-education">
+        <h2>Education</h2>
+        <div class="cv-item">
+          <div class="cv-title"><h3>University of Chinese Academy of Sciences</h3><span>2026 – 2029 (expected)</span></div>
+          <p>Institute of Software, Chinese Academy of Sciences · Graduate student in Software Engineering</p>
+        </div><div class="cv-item">
+          <div class="cv-title"><h3>Hangzhou Dianzi University</h3><span>2022 – 2026</span></div>
+          <p>Honors College · Undergraduate studies in Intelligent Computing and Data Science (Computer Science and Technology)</p>
+        </div>
       </section>
       <section class="cv-work">
-        <h2>Selected projects</h2>
+        <h2>Research</h2>
         <div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="https://joigy.github.io/en/work/tokens/">Token slices</a></h3>
-            <span>Python · tiktoken · JavaScript</span>
-          </div>
-          <p>Built a browser experiment comparing cl100k_base and o200k_base. Held the equation constant and tested 254 distinct variable names. All 508 comparisons matched Python tiktoken on segmentation and prompt length.</p>
-          <div class="cv-evidence">
-            <a class="inline" href="https://joigy.github.io/en/work/tokens/#demo">Try demo</a>
-            <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/tokens.js">Lab code</a> <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/_portfolio/check.cjs">Test suite</a>
-          </div>
-        </div><div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="https://joigy.github.io/en/work/packets/">Packet viewer</a></h3>
-            <span>Python · Tkinter · libpcap</span>
-          </div>
-          <p>Implemented protocol decoding, TCP stream tracking and offline filtering. Fixed capture filters leaking into file import and stale details after refresh. Added regression tests for five filter states and keyword search on nine records.</p>
-          <div class="cv-evidence">
-            <a class="inline" href="https://joigy.github.io/en/work/packets/#demo">Try demo</a>
-            <a class="inline" href="https://github.com/joigy/lab1a">Source</a> <a class="inline" href="https://github.com/joigy/lab1a/commit/f42151dfbb00d663476a4291ce4a388ed8bd50f4">Bug fix</a> <a class="inline" href="https://github.com/joigy/lab1a/commit/9dfed46b8ae27a67a47f88d3154dee072c5aa3d2">Regression tests</a>
-          </div>
-        </div><div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="https://joigy.github.io/en/work/replay/">Web test replay</a></h3>
-            <span>JavaScript · DOM · State machine</span>
-          </div>
-          <p>Adapted a cart task from WebTest Agent into a local interactive replay. Distinguished draft edits from committed changes, with pass, fail and inconclusive paths.</p>
-          <div class="cv-evidence">
-            <a class="inline" href="https://joigy.github.io/en/work/replay/#demo">Try demo</a>
-            <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/experiments.js">My replay code</a> <a class="inline" href="https://github.com/yuanjz22/webtest-agent">Original project</a>
-          </div>
-        </div>
+    <div class="cv-title">
+      <h3><a href="https://joigy.github.io/en/work/reasoning/">Graph queries and first-order logic in LLMs</a></h3>
+      <span>Graduate research</span>
+    </div>
+    <p>Built a mixed-reasoning benchmark and a LangChain pipeline. Extracted predicates and logical operators, then used abstract syntax trees to route subqueries to graph lookups or first-order logic.</p>
+    <div class="cv-evidence">
+      <a class="inline" href="https://joigy.github.io/en/work/reasoning/#demo">Interactive example</a>
+      <span>Python · LangChain · AST</span>
+    </div>
+  </div><div class="cv-item">
+    <div class="cv-title">
+      <h3><a href="https://joigy.github.io/en/work/sampling/">Software configuration performance prediction</a></h3>
+      <span>APSEC 2025 · First author</span>
+    </div>
+    <p>Designed distance-aware greedy sampling (DAGS) and used a Transformer autoencoder (FTA) with fuzzy inference. Across six real configurable systems, mean relative error (MRE) fell by up to 79% compared with baseline methods.</p>
+    <div class="cv-evidence">
+      <a class="inline" href="https://joigy.github.io/en/work/sampling/#demo">Interactive example</a>
+      <a class="inline" href="https://doi.org/10.1109/APSEC66846.2025.00058">Paper DOI</a><span>Transformer · FTA · DAGS</span>
+    </div>
+  </div>
       </section>
-      <section class="cv-education">
-        <h2>Coursework & practice</h2>
-        <div class="cv-title">
-          <h3>University of Chinese Academy of Sciences</h3>
-          <span>2026.12</span>
-        </div>
-        <p>In the Software and System Security course lab, I traced stack and register changes through function calls and documented them in a report and demo.</p>
+      <section class="cv-work">
+        <h2>Internship</h2>
+        <div class="cv-item">
+    <div class="cv-title">
+      <h3><a href="https://joigy.github.io/en/work/gpu/">Hangzhou Bosi Xinyu Technology · AI Algorithm Intern</a></h3>
+      <span>Mar – Jun 2026</span>
+    </div>
+    <p>Helped design a stacked LSTM for GPU anomaly detection with separate measurement and workload channels. Built a DCGM data pipeline and automated experiment archiving with MLflow.</p>
+    <div class="cv-evidence">
+      <a class="inline" href="https://joigy.github.io/en/work/gpu/#demo">Interactive example</a>
+      <span>PyTorch · LSTM · DCGM · MLflow</span>
+    </div>
+  </div>
+      </section>
+      <section class="cv-awards">
+        <h2>Competitions & awards</h2>
+        <p><a class="inline" href="https://www.mcm.edu.cn/upload_cn/node/733/4rFKQqyT96ee1e63dd8d2408e56df8b2ec172125.pdf#page=3">2024 CUMCM National First Prize</a> · Outstanding Paper</p>
+        <p class="cv-contest">Modeled crop plans with Monte Carlo simulation, linear programming and a greedy algorithm.</p>
+        <p>2025 MCM/ICM · Finalist</p>
+        <p class="cv-contest">Clustered VCDB incidents and examined their temporal links with policy changes using Granger tests.</p>
+        <p>National Scholarship (2025) · Outstanding Graduate of Zhejiang Province (2026) · HDU Top Ten Student · Zhejiang Provincial Government Scholarship</p>
       </section>
       <section class="cv-skills">
-        <h2>Technical skills</h2>
-        <p>Research & development &nbsp; Python · tiktoken · Tkinter · libpcap · unittest</p>
-        <p>Frontend & visualization &nbsp; JavaScript · HTML / CSS · WebGL · Canvas · SVG</p>
-        <div class="cv-evidence"><a class="inline" href="https://joigy.github.io/en/#top">Interactive sculpture</a><a class="inline" href="https://joigy.github.io/en/#play">Text-based print generator</a></div>
+        <h2>Skills & activities</h2>
+        <p>Python · C · PyTorch · scikit-learn · LangChain · MLflow · PostgreSQL · Git</p>
+        <p>CET-6 · University track team (100 m and 400 m) · Hangzhou Asian Games volunteer</p>
       </section>
       <div class="cv-end"><span><svg aria-hidden="true"><use href="#mark"/></svg> JOIGY</span><a href="https://joigy.github.io/en/#writing">Writing & references</a></div>
     </article>

@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="给变量改名之前，先固定什么？ — Joy Pan">
   <meta property="og:description" content="改名时，变量出现的次数、运算符旁的空格，甚至一个换行，都值得单独检查。">
-  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26c">
+  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan 与朱红色三叶结雕塑">
@@ -20,16 +20,19 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/writing/changing-names/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/writing/changing-names/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/writing/changing-names/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio reading">
   <a class="skip" href="#main">跳到正文</a>
@@ -49,10 +52,10 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单"><span></span><span></span></button>
     <nav id="navigation" aria-label="主导航">
       <a href="/#work">作品</a>
-        <a href="/#research">研究</a>
+        <a href="/#research">论文</a>
         <a href="/#path">经历</a>
         <a href="/#engineering">技术</a>
-        <a href="/#writing">文章</a>
+        <a href="/#writing">手记</a>
         <a href="/#play">实验室</a>
         <a href="/#about">联系</a>
       <a class="menu-profile" href="/resume/">面试速览</a>
@@ -72,7 +75,26 @@
           <p>改名时，变量出现的次数、运算符旁的空格，甚至一个换行，都值得单独检查。</p>
         </header>
         <h2>先从一道小题开始</h2><p>写下 x = 3，再问 x + 2 等于多少。把两个 x 都换成 qzvax，答案当然还是 5。可如果只改了第一行，第二行就引用了一个没定义过的变量。这是构造样本时最先要排除的错误。</p>
-<h2>保留一个人眼难以察觉的细节</h2><p>在 cl100k_base 下，这两道题分别占 11 和 17 个 token。重命名之外，运算符前的空格和换行也可能改变切分。为了让对照有意义，我会从同一个模板生成两份文本，明确逐个字符检查允许变化的位置。</p>
+<h2>保留一个人眼难以察觉的细节</h2><p>在 cl100k_base 下，这两道题分别占 11 和 17 个 token。重命名之外，运算符前的空格和换行也可能改变切分。为了让对照有意义，我会从同一个模板生成两份文本，明确逐个字符检查允许变化的位置。</p><figure class="comparison">
+          <figcaption><span>cl100k_base</span><span>全题长度</span></figcaption>
+          <a href="/work/tokens/?preset=x#demo" aria-label="查看变量 x, 11 tokens">
+            <code><b>x</b></code>
+            <i style="--tokens:11" aria-hidden="true"></i><span>11 tokens</span>
+          </a>
+<a href="/work/tokens/?preset=zxq#demo" aria-label="查看变量 zxq, 13 tokens">
+            <code><b>zx</b><b>q</b></code>
+            <i style="--tokens:13" aria-hidden="true"></i><span>13 tokens</span>
+          </a>
+<a href="/work/tokens/?preset=k9x#demo" aria-label="查看变量 k9x, 15 tokens">
+            <code><b>k</b><b>9</b><b>x</b></code>
+            <i style="--tokens:15" aria-hidden="true"></i><span>15 tokens</span>
+          </a>
+<a href="/work/tokens/?preset=qzvax#demo" aria-label="查看变量 qzvax, 17 tokens">
+            <code><b>q</b><b>z</b><b>v</b><b>ax</b></code>
+            <i style="--tokens:17" aria-hidden="true"></i><span>17 tokens</span>
+          </a>
+          <small>变量出现两次，每多切一段，全题就多两个 token。点任一行查看切分。</small>
+        </figure>
 <h2>长度不能替模型作答</h2><p>这次测量只回答了“输入有何不同”。要讨论推理表现，可以再找一组长度相同、名字不同的样本，和长度不同的样本一起测试。不同名字的常见程度仍然可能影响结果，值得单独记录。</p>
         <div class="proof"><a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/tokens.js">实验实现</a> <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/_portfolio/check.cjs">对照测试</a> <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/_portfolio/prepare.py">词表处理</a> <a class="inline" href="https://github.com/openai/tiktoken">tiktoken 源码</a></div>
       </article>

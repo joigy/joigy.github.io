@@ -1,4 +1,7 @@
 https://joigy.github.io/
+https://joigy.github.io/work/reasoning/
+https://joigy.github.io/work/sampling/
+https://joigy.github.io/work/gpu/
 https://joigy.github.io/work/tokens/
 https://joigy.github.io/work/packets/
 https://joigy.github.io/work/replay/
@@ -7,6 +10,9 @@ https://joigy.github.io/writing/filter-state/
 https://joigy.github.io/writing/missing-evidence/
 https://joigy.github.io/resume/
 https://joigy.github.io/en/
+https://joigy.github.io/en/work/reasoning/
+https://joigy.github.io/en/work/sampling/
+https://joigy.github.io/en/work/gpu/
 https://joigy.github.io/en/work/tokens/
 https://joigy.github.io/en/work/packets/
 https://joigy.github.io/en/work/replay/

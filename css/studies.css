@@ -1,0 +1,78 @@
+/* Method illustrations are self-contained and use only synthetic examples. */
+.case .study { --blue: #244ac0; --alert: #d63c0c; background: #eae9e2; padding: clamp(22px,2.5vw,42px); }
+.case[class*="study-"] .brief h1 { font-size: clamp(2.7rem,4.2vw,4.85rem); line-height: 1.13; }
+.case[class*="study-"] .brief > .mono { letter-spacing: .02em; line-height: 1.5; }
+.study .example-id { display: flex; justify-content: space-between; gap: 12px; color: #575850; font-size: .82rem; letter-spacing: .015em; }
+.study h3 { margin: 21px 0 15px; font-size: clamp(1.25rem,1.65vw,1.8rem); letter-spacing: -.035em; }
+.study .switches { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; }
+.study .switches button { padding-inline: 6px; font-weight: 530; }
+.predicate { display: flex; flex-wrap: wrap; gap: .2em .5em; margin-top: 17px; font: .94rem/1.45 var(--code); }
+.predicate code { white-space: nowrap; font: inherit; }
+.quantifier { color: #203fa5; }
+.diagram { display: block; width: 100%; height: auto; margin: 22px auto; overflow: visible; }
+.diagram text { font: 550 18px 'Helvetica Neue',Arial,'PingFang SC',sans-serif; fill: var(--ink); }
+.diagram .caption { font-size: 16px; fill: #53554f; }
+.diagram .edge { stroke: #969990; stroke-width: 1.7; }
+.diagram .chosen { stroke: var(--blue); stroke-width: 3; }
+.diagram .qualified { fill: var(--blue); }
+.diagram .person { fill: var(--paper); stroke: #a5a59c; }
+.diagram .source, .diagram .used { fill: var(--ink); }
+.diagram .unlinked { fill: none; stroke: #838479; stroke-dasharray: 3 4; }
+.diagram .inverse { fill: white; font-weight: 650; }
+.diagram .faded { fill: #65655d; }
+.diagram .pass { fill: #d1daf6; }
+.diagram .miss { fill: #dbdad1; }
+.diagram .yes, .diagram .no { stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .yes { stroke: #1c3eaa; }
+.diagram .no { stroke: #64655f; }
+.logic-toggle { display: flex; gap: 9px; align-items: center; }
+.portfolio .logic-toggle input { width: 20px; min-height: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: var(--blue); }
+.portfolio .logic-toggle label { cursor: pointer; font-weight: 480; line-height: 1.4; min-height: 36px; display: flex; align-items: center; }
+.study-result { border-top: 1px solid #bcbbb3; margin-top: 19px; padding-top: 18px; }
+.study-result strong { font-size: 1.13rem; line-height: 1.38; font-variant-numeric: tabular-nums; }
+.study-result p { margin-top: 7px; line-height: 1.68; font-size: .99rem; }
+.study .micro { margin-top: 20px; font-size: .86rem; color: #585951; }
+.diagram .grid { stroke: #d1d1c8; stroke-width: 1; }
+.diagram .unused { fill: #a0a09a; }
+.diagram .target { fill: none; stroke: var(--alert); stroke-width: 2.7; }
+.diagram .distance { stroke: var(--alert); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.diagram .centroid { stroke: var(--blue); stroke-width: 4; }
+.diagram .axis { fill: #595a51; font-family: var(--code); font-size: 14px; }
+.diagram .divider { stroke: #a3a29a; stroke-dasharray: 3 4; stroke-width: 1.8; }
+.diagram .actual { stroke: var(--ink); stroke-width: 2; }
+.diagram .reference-line { stroke: var(--blue); stroke-width: 2.7; stroke-dasharray: 6 4; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; }
+.legend .measured::before { background: var(--ink); }
+.legend .next::before { border: 2px solid var(--alert); }
+.legend .centre::before {
+  border-radius: 0; width: 14px; height: 14px;
+  background: linear-gradient(var(--blue) 0 100%) center / 3px 100% no-repeat,
+              linear-gradient(var(--blue) 0 100%) center / 100% 3px no-repeat;
+}
+.legend .reference::before { border-radius: 0; width: 18px; height: 0; border-top: 3px dashed var(--blue); }
+.sample-actions { display: flex; align-items: baseline; gap: 12px; margin-top: 20px; }
+.sample-actions button { min-height: 44px; font-size: .94rem; }
+.sample-actions button:disabled { opacity: .48; cursor: default; }
+#sample-prev { margin-left: auto; padding-inline: .62em; }
+.study .sample-actions .next-step { min-width: 0; width: auto; padding-inline: .9em; }
+@media (max-width: 600px) {
+  .case[class*="study-"] .brief h1 { font-size: clamp(2.1rem,8.7vw,3rem); }
+  .case .study { padding: 23px 17px; }
+  .study .switches button { font-size: .9rem; padding-inline: 3px; }
+  .diagram .caption, .diagram .axis { font-size: 17px; }
+  .diagram text { font-size: 20px; }
+  .study .example-id { font-size: .75rem; }
+  .study .legend { font-size: .83rem; gap: 8px 13px; }
+}
+@media (max-width: 380px) {
+  .case .study { padding: 20px 12px; }
+  .study .switches button { font-size: .82rem; padding-inline: 2px; }
+  .sample-actions { gap: 6px; }
+  .sample-actions button { font-size: .86rem; }
+  .study .legend { font-size: .77rem; gap: 8px 10px; }
+  .legend span { gap: 5px; }
+  .logic-toggle label { font-size: .91rem; }
+  .study .example-id { gap: 4px; }
+}

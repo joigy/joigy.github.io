@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="符号切片 — Joy Pan">
   <meta property="og:description" content="同一算式，换个变量名就从 11 个 token 变成了 17 个。试着改名，比较两套分词器的切分。">
-  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26c">
+  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg?v=26-12-26d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Joy Pan 与朱红色三叶结雕塑">
@@ -20,18 +20,21 @@
   <link rel="alternate" hreflang="zh-CN" href="https://joigy.github.io/work/tokens/">
   <link rel="alternate" hreflang="en" href="https://joigy.github.io/en/work/tokens/">
   <link rel="alternate" hreflang="x-default" href="https://joigy.github.io/work/tokens/">
-  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26c">
+  <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=26-12-26d">
   <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Joy Pan">
-  <link rel="stylesheet" href="/css/joy.css?v=26-12-26c">
-  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26c">
+
+  <link rel="stylesheet" href="/css/joy.css?v=26-12-26d">
+  <link rel="stylesheet" href="/css/portfolio.css?v=26-12-26d">
+
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
-  <script defer src="/js/joy.js?v=26-12-26c"></script>
-  <script defer src="/js/ranks.js?v=26-12-26c"></script>
-  <script defer src="/js/tokens.js?v=26-12-26c"></script>
+  <script defer src="/js/joy.js?v=26-12-26d"></script>
+  <script defer src="/js/ranks.js?v=26-12-26d"></script>
+  <script defer src="/js/tokens.js?v=26-12-26d"></script>
 </head>
 <body id="top" class="portfolio case case-tokens">
   <a class="skip" href="#main">跳到正文</a>
@@ -51,10 +54,10 @@
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单"><span></span><span></span></button>
     <nav id="navigation" aria-label="主导航">
       <a href="/#work">作品</a>
-        <a href="/#research">研究</a>
+        <a href="/#research">论文</a>
         <a href="/#path">经历</a>
         <a href="/#engineering">技术</a>
-        <a href="/#writing">文章</a>
+        <a href="/#writing">手记</a>
         <a href="/#play">实验室</a>
         <a href="/#about">联系</a>
       <a class="menu-profile" href="/resume/">面试速览</a>
@@ -77,6 +80,7 @@
             <div class="responsibility">
               <h3>我的工作</h3>
               <p>我设计了变量替换示例，提取两套词表在限定字符范围内的合并顺序，并用 JavaScript 在浏览器里复现切分。</p>
+
               <span class="tech">Python · tiktoken · JavaScript</span>
             </div>
             <div class="proof"><a class="inline jump-demo" href="#demo">体验演示 ↓</a><a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/js/tokens.js">实验实现</a> <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/_portfolio/check.cjs">对照测试</a> <a class="inline" href="https://github.com/joigy/joigy.github.io/blob/main/_portfolio/prepare.py">词表处理</a> <a class="inline" href="https://github.com/openai/tiktoken">tiktoken 源码</a></div>

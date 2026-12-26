@@ -16,7 +16,7 @@ export const papers = [
    note:['一项网页任务究竟算不算完成？从页面最后留下的状态找证据。','What counts as a finished web task? Look for evidence in the state the agent leaves behind.']}
 ];
 
-export const projects = [
+export const experiments = [
   {
     key:'tokens', title:['符号切片','Token slices'], field:['大模型研究','LLM research'],
     role:['研究问题与交互实验','Research question and interactive study'],
@@ -32,7 +32,6 @@ export const projects = [
       [['下一步','Next step'],['要研究推理表现，还需要成组构造等价题，分别记录答案、变量绑定错误和多次运行的波动。仅靠切分长度无法判断哪种命名更好。','To study reasoning, I would run matched problems repeatedly and record answers, binding errors and variation. Token counts alone cannot rank naming choices.']]
     ],
     links:[[repo+'/blob/main/js/tokens.js','实验实现','Lab code'],[tests,'对照测试','Test suite'],[repo+'/blob/main/_portfolio/prepare.py','词表处理','Vocabulary script'],[tokenizer,'tiktoken 源码','tiktoken source']],
-    resume:['在浏览器中实现 cl100k_base 与 o200k_base 的分词对照实验。固定算式并替换变量名，使用 254 个不同的名字验证切分和全题长度，508 组结果均与 Python 版 tiktoken 一致。','Built a browser experiment comparing cl100k_base and o200k_base. Held the equation constant and tested 254 distinct variable names. All 508 comparisons matched Python tiktoken on segmentation and prompt length.']
   },
   {
     key:'packets', title:['数据包观察器','Packet viewer'], field:['软件工具','Developer tools'],
@@ -49,7 +48,6 @@ export const projects = [
       [['如果继续做','Next step'],['桌面版目前把记录留在内存里。下一步我会用更大的文件测量打开时间和内存峰值，再决定是否需要按页读取。','The desktop viewer keeps records in memory. My next step would be to measure load time and peak memory on larger files before introducing paging.']]
     ],
     links:[[packetRepo,'项目源码','Source'],[fix,'修复提交','Bug fix'],[test,'回归测试','Regression tests']],
-    resume:['实现协议解析、TCP 会话跟踪和离线筛选。修复导入时误用实时过滤条件、刷新后仍显示旧详情的问题。为 9 条样本编写协议切换与关键词搜索回归测试。','Implemented protocol decoding, TCP stream tracking and offline filtering. Fixed capture filters leaking into file import and stale details after refresh. Added regression tests for five filter states and keyword search on nine records.']
   },
   {
     key:'replay', title:['网页测试回放','Web test replay'], field:['智能体评测','Agent evaluation'],
@@ -66,30 +64,7 @@ export const projects = [
       [['下一步','Next step'],['我会先给每个检查点关联真实测试中的时间戳和脱敏截图，再尝试从执行日志自动生成回放。','I would connect each checkpoint to a timestamp and redacted screenshot from a real test, then generate replays from the event log.']]
     ],
     links:[[repo+'/blob/main/js/experiments.js','本站回放实现','My replay code'],[webtest,'原项目与作者','Original project']],
-    resume:['根据开源 WebTest Agent 的购物车任务，独立制作本站的前端交互回放。区分编辑态与已保存状态，演示通过、失败和证据不足三条路径。','Adapted a cart task from WebTest Agent into a local interactive replay. Distinguished draft edits from committed changes, with pass, fail and inconclusive paths.']
   }
-];
-
-export const timeline = [
-  {date:'NOW', title:['大模型的符号推理','Symbolic reasoning in language models'],
-    body:['我在研究一个变量多次出现时，模型如何把名字和数值对应起来。现在从分词入手，设计只替换变量名的对照题。','I study how models keep a repeated name paired with its value. My current work starts with tokenization and matched problems that differ only in the names.']},
-  {date:'2026.12', title:['中国科学院大学 · 软件与系统安全','University of Chinese Academy of Sciences'],
-    body:['跟踪函数调用前后栈与寄存器的变化，结合调试记录完成课程实验报告和演示。','In the Software and System Security course lab, I traced stack and register changes through function calls and documented them in a report and demo.']},
-  {date:'2026.11', title:['图形化网络分析工具','Desktop network viewer'],
-    body:['把协议字段和 TCP 会话放在同一个窗口里查看。一次筛选数据缺失的问题，让我给状态切换补上了回归测试。','I put protocol fields and TCP streams in one window. A missing-records bug led me to write regression tests around changes in filter state.']},
-  {date:'2024.03', title:['第一篇博客','First blog post'],
-    body:['用 Hexo 和 GitHub Pages 搭了这个站。第一篇博客只有两句，后来它慢慢成了我摆放实验的地方。','I started this site with Hexo and GitHub Pages. What began with a two-line post has become a place for my experiments.']}
-];
-
-export const skills = [
-  {key:'tokens', label:['模型与评测','Model evaluation'], tools:'Python · tiktoken', title:['把变量名变成可控条件','Isolate one variable'],
-    text:['在同一道题里同时替换变量的定义和引用，比较两套编码的变化。先记录输入差异，再把模型回答留给独立的评测。','Rename both occurrences in a fixed equation. Compare encodings first, then evaluate model answers separately.']},
-  {key:'packets', label:['系统工具','Systems tools'], tools:'Python · Tkinter · libpcap', title:['把原始数据与视图拆开','Separate data from its view'],
-    text:['读取文件时保留完整记录。用一组固定样本验证协议过滤、搜索恢复和详情清空，防止修复后再次丢数据。','Keep the original records at import. A fixed fixture checks filtering, clearing a query and removing stale details.']},
-  {key:'replay', label:['测试设计','Test design'], tools:'JavaScript · DOM', title:['给不确定性留一个状态','Represent uncertainty explicitly'],
-    text:['用可回放的状态变化区分已执行的动作和已经验证的结果。检查点缺少页面证据时，不强行判定成功或失败。','Represent actions and confirmed outcomes as separate states. A missing observation should not silently turn into a pass or a failure.']},
-  {key:'play', label:['创意编程','Creative coding'], tools:'WebGL · Canvas · SVG', title:['让公式变成一张能带走的图','Turn a formula into a print'],
-    text:['按弧长重采样曲线，再沿曲线排列薄片。首页雕塑支持旋转和导出。下方的线条实验则用输入文字决定一幅画的形状。','Resample a curve by arc length, then arrange fins along it. The cover is a rotatable print. A second study converts a few letters into a field of lines.']}
 ];
 
 export const notes = [

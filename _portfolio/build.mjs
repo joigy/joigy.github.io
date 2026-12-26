@@ -4,8 +4,13 @@
  */
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname} from 'node:path';
-import {github, site, repo, papers, projects, timeline, skills, notes} from './content.mjs';
+import {github, site, repo, papers, experiments, notes} from './content.mjs';
 import {lab} from './labs.mjs';
+import {publication, education, internship, contests, honors, featured, skills} from './profile.mjs';
+import {study} from './studies.mjs';
+import {createPrints} from './prints.mjs';
+
+const projects = [...featured, ...experiments];
 
 const source = name => readFileSync('_portfolio/' + name + '.html','utf8').trim();
 const symbols = source('symbols');
@@ -20,13 +25,15 @@ const stageEN = [
 ].reduce((html,[cn,en])=>html.replaceAll(cn,en),stage);
 
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-const version = '26-12-26c';
+const version = '26-12-26d';
 const allRoutes = [];
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const save = (path, body) => {
   mkdirSync(dirname(path), {recursive:true});
-  writeFileSync(path, body.trim() + '\n');
+  writeFileSync(path, body.trim().replace(/^[ \t]+$/gm, '') + '\n');
 };
+
+createPrints(save);
 
 function generate(en) {
   const t = (zh,english) => en ? english : zh;
@@ -37,13 +44,13 @@ function generate(en) {
   const resume = root + 'resume/';
   const feed = root + 'atom.xml';
   const pdf = '/output/pdf/joy-pan-' + t('zh','en') + '.pdf';
-  const pdfLink = `<a class="action outline" href="${pdf}" download>${icon('download')}${t('下载简历','Résumé PDF')}</a>`;
+  const pdfLink = `<a class="action outline" href="${pdf}?v=${version}" download>${icon('download')}${t('下载简历','Résumé PDF')}</a>`;
   const githubLink = `<a class="git" href="${github}" aria-label="GitHub, joigy">${icon('github')}<span>GitHub</span></a>`;
   const infoTitle = t('面试速览','Quick profile');
   const profile = `<a class="action primary" href="${resume}">${infoTitle}</a>`;
   const nav = [
-    ['work','作品','Work'],['research','研究','Research'],['path','经历','Experience'],
-    ['engineering','技术','Skills'],['writing','文章','Writing'],['play','实验室','Playground'],['about','联系','Contact']
+    ['work','作品','Work'],['research','论文','Publication'],['path','经历','Experience'],
+    ['engineering','技术','Skills'],['writing','手记','Writing'],['play','实验室','Playground'],['about','联系','Contact']
   ];
   const head = (id, zh, eng, suffix='') => `<div class="section-head">
     <h2 id="${id}-title">${t(zh,eng)}</h2>${en?'':`<span class="mono">${eng}</span>`}${suffix}
@@ -56,6 +63,11 @@ function generate(en) {
     const canonical = site + root + path;
     const alt = (en?'/':'/en/') + path;
     const display = path ? title+' — Joy Pan' : title;
+    const person = {
+      '@context':'https://schema.org', '@type':'Person', name:'Zhengyue Pan', alternateName:['Joy Pan','潘政跃'],
+      url:site+root, sameAs:[github], alumniOf:{'@type':'CollegeOrUniversity', name:education[1].title[1]},
+      affiliation:[education[0].title[1],'Institute of Software, Chinese Academy of Sciences'].map(name=>({'@type':'Organization',name}))
+    };
     const stylesheet = name => `<link rel="stylesheet" href="/css/${name}.css?v=${version}">`;
     const navlinks = nav.map(([id,zh,english])=>`<a href="${root}#${id}">${t(zh,english)}</a>`).join('\n        ');
     const html = `<!doctype html>
@@ -82,12 +94,15 @@ function generate(en) {
   <link rel="alternate" hreflang="x-default" href="${site}/${path}">
   <link rel="icon" type="image/svg+xml" href="/img/joy.svg?v=${version}">
   <link rel="alternate" type="application/atom+xml" href="${feed}" title="Joy Pan">
+  ${path ? '' : `<script type="application/ld+json">${JSON.stringify(person)}</script>`}
   ${stylesheet('joy')}
   ${stylesheet('portfolio')}
+  ${type.startsWith('case study-') ? stylesheet('studies') : ''}
   <noscript><style>
     .portfolio .branches, .plot, .play-copy :is(label, input, .actions), .lab-demo, .print-cv { display: none }
     .portfolio :is(.skill-map, .play-layout) { display: block }
     .portfolio .skill-panel { min-height: auto }
+    .track-controls { display: none }
   </style></noscript>
   ${['joy',...scripts].map(name=>`<script defer src="/js/${name}.js?v=${version}"></script>`).join('\n  ')}
 </head>
@@ -116,23 +131,38 @@ function generate(en) {
     allRoutes.push(canonical);
   }
 
-  const role = t('AI 研究与应用开发','AI research & application development');
-  const intro = t('我研究大模型怎样读懂符号，也写工具，追踪程序从哪一步开始跑偏。','I study how language models read symbols and build tools to find the step where a program goes off track.');
+  const role = t('大模型推理与机器学习','LLM reasoning & machine learning');
+  const intro = t('我在中国科学院软件研究所读研，研究大模型如何结合图查询和逻辑推理。','I’m a graduate student at the Institute of Software, Chinese Academy of Sciences. I study how LLMs combine graph queries with logic.');
+  const byline = t('潘政跃','Zhengyue Pan');
+  const label = t('项目亮点','Highlights');
   const cover = `<section class="frame hero" aria-labelledby="name">
       <div class="identity">
         ${mark}
         <div class="bio">
-          <p class="role">${t('潘政跃','Joy Pan')}<span aria-hidden="true"> / </span>${role}</p>
+          <p class="role">${byline}<span aria-hidden="true"> / </span>${role}</p>
           <p>${intro}</p>
+          <div class="highlights" role="group" aria-label="${label}">
+            <a href="#research">${t('APSEC 2025 一作','APSEC first author')}</a>
+            <a href="${project('gpu')}">${t('AI 算法实习','AI intern')}</a>
+            <a href="#awards">${t('数模国一','CUMCM 1st')}</a>
+          </div>
         </div>
         <div class="actions">${profile}${pdfLink}</div>
       </div>
       ${en?stageEN:stage}
     </section>`;
+  const comparison = `<figure class="comparison">
+          <figcaption><span>cl100k_base</span><span>${t('全题长度','Prompt length')}</span></figcaption>
+          ${[['x'],['zx','q'],['k','9','x'],['q','z','v','ax']].map((row,i)=>`<a href="${project('tokens')}?preset=${row.join('')}#demo" aria-label="${t('查看变量','Inspect')} ${row.join('')}, ${11+i*2} tokens">
+            <code>${row.map(token=>`<b>${token}</b>`).join('')}</code>
+            <i style="--tokens:${11+i*2}" aria-hidden="true"></i><span>${11+i*2} tokens</span>
+          </a>`).join('\n')}
+          <small>${t('变量出现两次，每多切一段，全题就多两个 token。点任一行查看切分。','Each extra piece adds two tokens because the name appears twice. Select a row to inspect it.')}</small>
+        </figure>`;
   const work = `<section id="work" class="frame section" aria-labelledby="work-title">
     ${head('work','精选项目','Selected work')}
     <div class="works">
-      ${projects.map(p=>`<article>
+      ${featured.map(p=>`<article>
         <a class="work-link" href="${project(p.key)}">
           <span class="work-cover">
             <img src="/img/${p.key}.svg" width="600" height="484" alt="">
@@ -144,36 +174,64 @@ function generate(en) {
         </a>
       </article>`).join('\n      ')}
     </div>
+    <div class="more-work">
+      <h3>${t('更多交互实验','More experiments')}</h3>
+      ${experiments.map(p=>`<a class="work-link" href="${project(p.key)}">
+        <img src="/img/${p.key}.svg" width="72" height="58" alt="">
+        <span>${l(p.title)}</span>
+      </a>`).join('')}
+    </div>
   </section>`;
   const research = `<section class="research section" id="research" aria-labelledby="research-title">
     <div class="frame">
-      ${head('research','研究方向','Research')}
+      ${head('research','论文发表','Publication')}
       <div class="research-spread">
         <div>
-          <h3>${t('改一个名字，<br>题目就变难了吗？','Can a different name<br>make a problem harder?')}</h3>
-          <p>${t('已知 x = 3，求 x + 2。把两处 x 都换成 qzvax，答案依然是 5，但模型收到的题目从 11 个 token 增至 17 个。','Given x = 3, what is x + 2? Replace both occurrences of x with qzvax. The answer stays 5, yet the input grows from 11 to 17 tokens.')}</p>
-          <p>${t('这是一次输入测量。要知道模型是否更容易答错，还需要对照测试。我正在设计同长度、不同命名的题组。','This measures the input. To find out whether error rates change, I am designing matched problems that vary the names while keeping token counts equal.')}</p>
-          <a class="inline" href="${project('tokens')}#demo">${t('试试自己的变量名','Try your own variable name')}</a>
+          <span class="mono">${publication.venue} &nbsp; / &nbsp; ${t('第一作者','First author')}</span>
+          <h3>${t('上百万种配置，<br>先测哪几种？','A million configurations.<br>Which to test first?')}</h3>
+          <p>${t('20 个独立开关就有 1,048,576 种组合。我设计了距离感知贪心采样策略，用有限的测试预算挑选配置。我们再用 Transformer 自编码器学习配置特征，预测其余组合的性能。','Just 20 switches allow 1,048,576 combinations. I designed a distance-aware greedy strategy to choose configurations within a test budget. We then used a Transformer autoencoder to learn features for performance prediction.')}</p>
+          <a class="inline" href="${project('sampling')}#demo">${t('动手选下一个采样点','Choose the next sample')}</a>
         </div>
-        <figure class="comparison">
-          <figcaption><span>cl100k_base</span><span>${t('全题长度','Prompt length')}</span></figcaption>
-          ${[['x'],['zx','q'],['k','9','x'],['q','z','v','ax']].map((row,i)=>`<a href="${project('tokens')}?preset=${row.join('')}#demo" aria-label="${t('查看变量','Inspect')} ${row.join('')}, ${11+i*2} tokens">
-            <code>${row.map(token=>`<b>${token}</b>`).join('')}</code>
-            <i style="--tokens:${11+i*2}" aria-hidden="true"></i><span>${11+i*2} tokens</span>
-          </a>`).join('\n')}
-          <small>${t('变量出现两次，每多切一段，全题就多两个 token。点任一行查看切分。','Each extra piece adds two tokens because the name appears twice. Select a row to inspect it.')}</small>
-        </figure>
+        <div class="paper-record">
+          <dl class="findings">
+            <div><dt>${t('真实软件系统','Real software systems')}</dt><dd>6</dd></div>
+            <div><dt>${t('平均相对误差最高降幅','Maximum reduction in MRE')}</dt><dd>79<span>%</span></dd></div>
+          </dl>
+          <cite>${publication.title}</cite>
+          <p><strong>${publication.authors[0]}</strong>, ${publication.authors.slice(1).join(', ')}</p>
+          <p class="source-meta"><time datetime="${publication.date}">2025.12.02</time> · ${publication.venue} · pp. ${publication.pages}</p>
+          <div class="proof"><a class="inline" href="${publication.doi}">${t('论文 DOI','Paper DOI')}</a>
+          <a class="inline" href="${publication.abstract}">${t('查看摘要','Read abstract')}</a></div>
+        </div>
       </div>
     </div>
   </section>`;
+
+  const milestones = [
+    {...education[0], sub:education[0].program, link:'reasoning', action:['研究项目','My research']},
+    {...internship, sub:internship.role, link:'gpu', action:['实习项目','Internship project']},
+    {...education[1], sub:education[1].program, link:'sampling', action:['论文项目','My paper']}
+  ];
   const experience = `<section id="path" class="frame section path" aria-labelledby="path-title">
-    ${head('path','个人经历','Experience')}
+    ${head('path','学习与实习','Experience')}
     <div class="milestones">
-      ${timeline.map((item,i)=>`<article><span class="mono date ${i===0?'now':''}">${i===0?t('现在','Now'):item.date}</span>
-        <h3>${l(item.title)}</h3>
-        <p>${l(item.body)}${i===0?` <a class="inline" href="${article('changing-names')}">${t('实验笔记','Research note')}</a>`:''}${i===2?` <a class="inline" href="${project('packets')}">${t('查看项目','View project')}</a>`:''}${i===3?` <a class="inline" href="/2024/03/18/hello-world/">${t('读原文','Original post (中文)')}</a>`:''}</p>
+      ${milestones.map((item,i)=>`<article><span class="mono date ${i===0?'now':''}">${l(item.dates)}</span>
+        <div><h3>${l(item.title)}</h3><span class="program">${l(item.sub)}</span></div>
+        <p>${l(item.detail)} <a class="inline" href="${project(item.link)}">${l(item.action)}</a></p>
       </article>`).join('\n')}
     </div>
+  </section>
+  <section id="awards" class="frame section awards" aria-labelledby="awards-title">
+    ${head('awards','竞赛与荣誉','Awards')}
+    <div class="contests">
+      ${contests.map(c=>`<article>
+        <span class="mono">${c.year} &nbsp; / &nbsp; ${l(c.title)}</span>
+        <h3>${l(c.award)}${c.paper?' · '+l(c.paper):''}</h3>
+        <p>${l(c.summary)}</p>
+        ${c.url?`<a class="inline" href="${c.url}">${t('组委会获奖名单 · 第 3 页','Official results · p. 3 (PDF)')}</a>`:''}
+      </article>`).join('')}
+    </div>
+    <ul class="honors">${honors.map(h=>`<li>${l(h)}</li>`).join('')}</ul>
   </section>`;
   const engineering = `<section id="engineering" class="frame section engineering" aria-labelledby="engineering-title">
     ${head('engineering','技术与实践','Engineering')}
@@ -230,58 +288,80 @@ function generate(en) {
     </div>
   </section>`;
   const contact = `<section id="about" class="frame section about" aria-labelledby="about-title">
-    ${head('about','关于我','About me')}
+    <div class="personal">
+      ${head('about','关于我','About me')}
+      <figure class="track">
+        <svg viewBox="0 0 388 184" role="img" aria-label="${t('田径跑道示意图','An illustration of a running track')}">
+          ${[88,80,72,64,56,48,40].map(r=>`<rect x="${94-r}" y="${92-r}" width="${200+r*2}" height="${2*r}" rx="${r}" fill="none" stroke="#c8c7bd"/>`).join('')}
+          <path d="M94 132v48M294 132v48" stroke="currentColor"/>
+          <path class="lap" stroke="#f04b1a" fill="none" stroke-width="6" pathLength="100" stroke-dasharray="100 100" d="M94 160H294a68 68 0 1 0 0-136H94a68 68 0 1 0 0 136"/>
+          <circle cx="94" cy="160" r="5" fill="currentColor"/>
+          <text x="194" y="103" text-anchor="middle" font-size="35" font-weight="650" letter-spacing="-1.5" fill="currentColor">400 m</text>
+        </svg>
+        <figcaption class="track-controls" role="group" aria-label="${t('切换短跑项目','Sprint distance')}">
+          <button type="button" data-distance="100" aria-pressed="false">100 m</button>
+          <button type="button" data-distance="400" aria-pressed="true">400 m</button>
+        </figcaption>
+      </figure>
+    </div>
     <div class="about-text">
-      <p>${t('遇到想不通的问题，我喜欢先把它画出来。','When a problem gets hard to untangle, I start by drawing it.')}</p>
-      <p>${t('分词的边界看不见，我就给每一段涂上颜色。想弄清一次点击改变了什么，我把购物车拆成四帧。有时我也只是好奇，一条曲线沿着自己绕几圈，会变成什么样的海报。','I color each piece of a tokenized name so I can see the boundaries. To find out what one click changed, I break a cart test into four frames. Sometimes I just want to see what kind of print a curve can make when it loops back on itself.')}</p>
-      <p>${t('欢迎交流大模型评测、AI 应用开发和软件测试。','I welcome conversations about LLM evaluation, AI applications and software testing.')}</p>
+      <p>${t('100 米跑直道，400 米跑一圈。','My two races were the 100 and the 400.')}</p>
+      <p>${t('本科时我在杭州电子科技大学校田径队练短跑，100 米和 400 米都达到了国家二级运动员水平。我还在杭州亚运会和杭州马拉松做过志愿者。','I competed for Hangzhou Dianzi University and met China’s Grade II athlete standards in both events. I also volunteered at the Hangzhou Asian Games and Hangzhou Marathon.')}</p>
+      <p>${t('遇到想不通的问题，我喜欢先把它画出来。给分词的边界涂上颜色，或者把采样过程画成一张点图，常常能让我看清下一步该检查哪里。','When I get stuck, I draw the problem. Coloring token boundaries or plotting a sampling decision often tells me what to check next.')}</p>
+      <p>${t('欢迎聊聊大模型推理、机器学习和算法实习。','I’d be glad to talk about LLM reasoning, machine learning and internship opportunities.')}</p>
       <div class="actions">
         <a class="action primary" href="${repo}/issues/new">${t('在 GitHub 公开交流','Start a public discussion')}</a>${githubLink}
         <a class="inline" href="${resume}">${infoTitle}</a>
       </div>
     </div>
   </section>`;
-  page('',t('Joy Pan — 潘政跃的个人作品集','Joy Pan — AI research, software and creative code'),
-       intro, [cover,work,research,experience,engineering,writing,play,contact].join('\n'), ['sculpture','playground'], 'home');
+  page('',t('潘政跃 Zhengyue Pan — 大模型推理与机器学习 | Joy Pan','Zhengyue (Joy) Pan — LLM reasoning and machine learning'),
+       intro+' '+t('APSEC 2025 第一作者，曾参与 GPU 时序异常检测。','First author at APSEC 2025. Previous work on GPU anomaly detection.'), [cover,work,research,experience,engineering,writing,play,contact].join('\n'), ['sculpture','playground'], 'home');
 
   const proof = (p, limit) => p.links.slice(0, limit).map(([url,zh,eng])=>`<a class="inline" href="${url}">${t(zh,eng)}</a>`).join(' ');
   projects.forEach((p,i) => {
     const next = projects[(i+1)%projects.length];
     const note = notes.find(n=>n.key===p.key);
+    const isStudy = featured.includes(p);
+    const related = note
+      ? [article(note.slug),t('延伸阅读','Read the note'),l(note.title)]
+      : [project(p.related[0]),t(...p.related.slice(1)),l(projects.find(other=>other.key===p.related[0]).title)];
     const detail = `<div class="frame">
       <a class="breadcrumb" href="${root}#work">${t('全部项目','All projects')}</a>
       <article>
         <div class="case-top">
           <div class="brief">
-            <span class="mono">${l(p.field)}</span>
+            <span class="mono">${l(isStudy ? p.role : p.field)}</span>
             <h1>${l(p.title)}</h1>
             <h2>${l(p.question)}</h2>
             <p>${l(p.intro)}</p>
             <div class="responsibility">
               <h3>${t('我的工作','My work')}</h3>
               <p>${l(p.contribution)}</p>
+              ${p.key==='sampling'?`<p class="result-summary">${l(publication.result)}</p>`:''}
               <span class="tech">${p.tech}</span>
             </div>
             <div class="proof"><a class="inline jump-demo" href="#demo">${t('体验演示','Try demo')} ↓</a>${proof(p)}</div>
           </div>
           <div id="demo" class="demo-wrap">
-            ${lab(p.key,t)}
+            ${isStudy ? study(p.key,t) : lab(p.key,t)}
             <noscript>${t('演示需要开启 JavaScript。下方提供完整的设计说明和验证方法。','Enable JavaScript for the demo. The design and verification notes below are available without it.')}</noscript>
           </div>
         </div>
         <section class="section design-notes">
-          ${head('method','设计与验证','Design & verification')}
+          ${isStudy ? head('method','方法与细节','Method & details') : head('method','设计与验证','Design & verification')}
           <div class="method-grid">
             ${p.facts.map(([title,text])=>`<div><h3>${l(title)}</h3><p>${l(text)}</p></div>`).join('')}
           </div>
         </section>
       </article>
       <div class="related">
-        <a href="${article(note.slug)}"><span class="mono">${t('延伸阅读','Read the note')}</span><strong>${l(note.title)}</strong></a>
+        <a href="${related[0]}"><span class="mono">${related[1]}</span><strong>${related[2]}</strong></a>
         <a href="${project(next.key)}"><span class="mono">${t('下一件作品','Next project')}</span><strong>${l(next.title)}</strong></a>
       </div>
     </div>`;
-    page('work/'+p.key+'/',l(p.title),l(p.pitch),detail,p.key==='tokens'?['ranks','tokens']:['experiments'],'case case-'+p.key);
+    const scripts = isStudy ? ['studies'] : p.key==='tokens' ? ['ranks','tokens'] : ['experiments'];
+    page('work/'+p.key+'/',l(p.title),l(p.pitch),detail,scripts,(isStudy?'case study-':'case case-')+p.key);
   });
   notes.forEach((n,i)=>{
     const p = projects.find(item => item.key===n.key);
@@ -294,7 +374,7 @@ function generate(en) {
           <h1>${l(n.title)}</h1>
           <p>${l(n.lead)}</p>
         </header>
-        ${n.paragraphs.map(([title,copy])=>`<h2>${l(title)}</h2><p>${l(copy)}</p>`).join('\n')}
+        ${n.paragraphs.map(([title,copy],j)=>`<h2>${l(title)}</h2><p>${l(copy)}</p>${n.key==='tokens' && j===1 ? comparison : ''}`).join('\n')}
         <div class="proof">${proof(p)}</div>
       </article>
       <div class="related">
@@ -305,6 +385,17 @@ function generate(en) {
     page('writing/'+n.slug+'/',l(n.title),l(n.lead),prose,[],'reading');
   });
 
+  const cvItem = p => `<div class="cv-item">
+    <div class="cv-title">
+      <h3><a href="${site}${project(p.key)}">${l(p.cvTitle)}</a></h3>
+      <span>${p.key==='gpu'?l(internship.dates):l(p.role)}</span>
+    </div>
+    <p>${l(p.resume)}</p>
+    <div class="cv-evidence">
+      <a class="inline" href="${site}${project(p.key)}#demo">${t('交互示例','Interactive example')}</a>
+      ${proof(p,1)}<span>${p.tech}</span>
+    </div>
+  </div>`;
   const cv = `<div class="frame cv-page">
     <div class="cv-tools">
       <a class="inline" href="${root}">${t('浏览完整作品集','Browse portfolio')}</a>
@@ -316,7 +407,7 @@ function generate(en) {
     <article class="cv">
       <header class="cv-mast">
         <div>
-          <h1>${t('潘政跃','Joy Pan')} <span>${t('Joy Pan','潘政跃')}</span></h1>
+          <h1>${byline} <span>${t('Zhengyue Pan','潘政跃')}</span></h1>
           <p>${role}</p>
         </div>
         <div class="cv-links">
@@ -325,42 +416,38 @@ function generate(en) {
           <a href="${repo}/issues/new" class="inline">${t('GitHub 公开交流','Contact via GitHub Issues')}</a>
         </div>
       </header>
-      <section>
-        <h2>${t('研究方向','Research focus')}</h2>
-        <p>${t('关注大语言模型的符号推理与变量绑定。通过设计等价问题，观察不同变量名的分词差异，探索如何把输入变化与回答错误区分开。','I study symbolic reasoning and variable binding in language models. I design matched problems to separate changes in tokenization from errors in model answers.')}</p>
-      </section>
-      <section class="cv-work">
-        <h2>${t('代表项目','Selected projects')}</h2>
-        ${projects.map(p=>`<div class="cv-item">
-          <div class="cv-title">
-            <h3><a href="${site}${project(p.key)}">${l(p.title)}</a></h3>
-            <span>${p.tech}</span>
-          </div>
-          <p>${l(p.resume)}</p>
-          <div class="cv-evidence">
-            <a class="inline" href="${site}${project(p.key)}#demo">${t('体验演示','Try demo')}</a>
-            ${proof(p, p.key==='tokens'?2:undefined)}
-          </div>
+      <section class="cv-education">
+        <h2>${t('教育背景','Education')}</h2>
+        ${education.map(s=>`<div class="cv-item">
+          <div class="cv-title"><h3>${l(s.title)}</h3><span>${l(s.dates)}</span></div>
+          <p>${l(s.program)}</p>
         </div>`).join('')}
       </section>
-      <section class="cv-education">
-        <h2>${t('课程与实践','Coursework & practice')}</h2>
-        <div class="cv-title">
-          <h3>${t('中国科学院大学 · 软件与系统安全','University of Chinese Academy of Sciences')}</h3>
-          <span>2026.12</span>
-        </div>
-        <p>${l(timeline[1].body)}</p>
+      <section class="cv-work">
+        <h2>${t('科研与项目','Research')}</h2>
+        ${featured.filter(p=>p.key!=='gpu').map(cvItem).join('')}
+      </section>
+      <section class="cv-work">
+        <h2>${t('实习经历','Internship')}</h2>
+        ${cvItem(featured.find(p=>p.key==='gpu'))}
+      </section>
+      <section class="cv-awards">
+        <h2>${t('竞赛与荣誉','Competitions & awards')}</h2>
+        <p><a class="inline" href="${contests[0].url}">${t('2024 全国大学生数学建模竞赛本科组全国一等奖','2024 CUMCM National First Prize')}</a> · ${l(contests[0].paper)}</p>
+        <p class="cv-contest">${l(contests[0].cv)}</p>
+        <p>${t('2025 美国大学生数学建模竞赛','2025 MCM/ICM')} · ${l(contests[1].award)}</p>
+        <p class="cv-contest">${l(contests[1].cv)}</p>
+        <p>${honors.map(l).join(' · ')}</p>
       </section>
       <section class="cv-skills">
-        <h2>${t('技术能力','Technical skills')}</h2>
-        <p>${t('研究与开发','Research & development')} &nbsp; Python · tiktoken · Tkinter · libpcap · unittest</p>
-        <p>${t('前端与可视化','Frontend & visualization')} &nbsp; JavaScript · HTML / CSS · WebGL · Canvas · SVG</p>
-        <div class="cv-evidence"><a class="inline" href="${site}${root}#top">${t('交互雕塑','Interactive sculpture')}</a><a class="inline" href="${site}${root}#play">${t('文字生成海报','Text-based print generator')}</a></div>
+        <h2>${t('技能与个人经历','Skills & activities')}</h2>
+        <p>Python · C · PyTorch · scikit-learn · LangChain · MLflow · PostgreSQL · Git</p>
+        <p>${t('大学英语六级 · 校田径队（100 米、400 米） · 杭州亚运会志愿者','CET-6 · University track team (100 m and 400 m) · Hangzhou Asian Games volunteer')}</p>
       </section>
       <div class="cv-end"><span>${icon('mark')} JOIGY</span><a href="${site}${root}#writing">${t('技术手记与研究资料','Writing & references')}</a></div>
     </article>
   </div>`;
-  page('resume/',infoTitle,role+' · '+intro,cv,[],'resume');
+  page('resume/',byline+' · '+infoTitle,role+' · '+intro,cv,[],'resume');
   const published = '2026-12-26T03:00:00Z';
   const entries = notes.map(n => `  <entry>
     <title>${escape(l(n.title))}</title>
