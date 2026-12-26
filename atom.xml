@@ -3,11 +3,11 @@
   <title>joy&#39;s Blog</title>
   
   <subtitle>joy</subtitle>
-  <link href="http://example.com/atom.xml" rel="self"/>
+  <link href="https://joigy.github.io/atom.xml" rel="self"/>
   
-  <link href="http://example.com/"/>
+  <link href="https://joigy.github.io/"/>
   <updated>2024-03-19T02:54:49.355Z</updated>
-  <id>http://example.com/</id>
+  <id>https://joigy.github.io/</id>
   
   <author>
     <name>joy pan</name>
@@ -17,9 +17,9 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title></title>
-    <link href="http://example.com/2024/03/18/hello-world/"/>
-    <id>http://example.com/2024/03/18/hello-world/</id>
+    <title>joy’s Blog</title>
+    <link href="https://joigy.github.io/2024/03/18/hello-world/"/>
+    <id>https://joigy.github.io/2024/03/18/hello-world/</id>
     <published>2024-03-18T10:44:33.684Z</published>
     <updated>2024-03-19T02:54:49.355Z</updated>
     

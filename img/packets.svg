@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 484" width="600" height="484">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#979eab"/>
+    </pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0v7" stroke="#1a1b19" stroke-width="3"/></pattern>
+    <g id="slice" stroke="#1a1b19" stroke-width="2.6" stroke-linejoin="round">
+      <path d="m83 133 215 108 218-108v13L298 254 83 146Z" fill="#1a1b19"/>
+      <path d="m83 133 215 108v13L83 146Z" fill="#e3e5e5"/>
+      <path d="m83 133 218-108 215 108-218 108Z"/>
+    </g>
+    <g id="layer">
+      <use href="#slice" fill="#f6f5f0"/>
+      <g transform="matrix(1 .5 -1 .5 301 25)">
+        <rect x="20" y="20" width="175" height="178" fill="none" stroke="#161615" stroke-width="2"/>
+        <rect x="32" y="32" width="151" height="70" fill="url(#hatch)"/>
+        <path d="M33 128h105M33 144h140M33 160h124M33 176h77" stroke="#1a1b19" stroke-width="5"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="#d9dfe6" d="M0 0h600v484H0z"/>
+  <path fill="url(#dots)" d="M0 0h600v484H0z"/>
+  <path d="M83 72v278m215-185v319m218-410v270M301 0v110" stroke="#262928" stroke-dasharray="6 6" fill="none" stroke-width="1.6"/>
+  <use href="#layer" y="188"/>
+  <use href="#layer" y="138"/>
+  <use href="#slice" y="77" fill="#2054f3"/>
+  <path d="m83 208 215 108v16L83 224Z" fill="#2054f3" stroke="#1a1b19" stroke-width="2.5"/>
+  <use href="#slice" y="6" fill="#f6f5f0"/>
+  <g transform="matrix(1 .5 -1 .5 301 31)">
+    <path d="M20 20h175v178H20zM20 130h175M65 130v68" stroke="#191a17" stroke-width="2" fill="none"/>
+    <g fill="#1a1b19" font-family="Arial,sans-serif" font-weight="bold">
+      <text x="30" y="108" font-size="77" letter-spacing="-6">TCP</text>
+      <rect x="32" y="153" width="22" height="22" rx="11" fill="#2054f3"/>
+      <path d="M79 147h96v6H79zM79 160h76v6H79zM79 173h87v6H79z"/>
+    </g>
+  </g>
+</svg>

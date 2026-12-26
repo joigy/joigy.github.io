@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 484" width="600" height="484">
+  <defs>
+    <g id="browser">
+      <rect x="0" y="0" width="322" height="196" stroke="#191a17" stroke-width="3.5" rx="7"/>
+      <path d="M0 35h322" stroke="#191a17" stroke-width="3.5"/>
+      <g fill="#191a17"><circle cx="18" cy="18" r="5"/><circle cx="34" cy="18" r="5"/><circle cx="50" cy="18" r="5"/></g>
+    </g>
+    <g id="cursor">
+      <path d="M0 0v153l37-36 31 67 31-15-31-66h52Z" stroke="#191a17" stroke-width="7" stroke-linejoin="miter"/>
+    </g>
+  </defs>
+  <rect width="600" height="484" fill="#fc4e1b"/>
+  <g transform="translate(62 53)">
+    <g fill="#fc4e1b">
+      <use href="#browser"/><use href="#browser" x="22" y="22"/>
+      <use href="#browser" x="44" y="44"/><use href="#browser" x="66" y="66"/>
+      <use href="#browser" x="88" y="88"/><use href="#browser" x="110" y="110"/>
+    </g>
+    <g transform="translate(132 132)">
+      <use href="#browser" fill="#f6f5f0"/>
+      <path d="M23 63h56v56H23zM93 64h113v12H93zM93 90h63v8H93zM23 139h276v34H23z" fill="#1a1b19"/>
+      <path d="m37 91 10 10 19-23" stroke="#f6f5f0" fill="none" stroke-width="5"/>
+      <path d="M128 156h66" stroke="#f6f5f0" stroke-width="4"/>
+    </g>
+  </g>
+  <g transform="translate(357 287) scale(.87) rotate(-9)">
+    <use href="#cursor" x="9" y="8" fill="#191a17"/>
+    <use href="#cursor" fill="#f6f5f0"/>
+  </g>
+  <path d="m394 70 8-34m16 46 30-31m-10 57 39-10" fill="none" stroke="#191a17" stroke-width="5"/>
+</svg>

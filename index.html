@@ -1,29 +1,227 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Joy · 好奇心漫游中</title><meta name="description" content="欢迎来到 Joy 的个人空间。关于研究、创造，以及日常里冒出来的小小灵感。">
-<meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/img/joy.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/joy.css"><script defer src="/js/joy.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joy Pan — 研究、代码与交互实验</title>
+  <meta name="description" content="Joy Pan 的个人作品集。动手拆开语言模型的输入、一次网络通信和一场浏览器测试，看看里面发生了什么。">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joy Pan — 研究、代码与交互实验">
+  <meta property="og:description" content="从一串符号到一次网页操作，看看程序是怎么走到答案的。">
+  <meta property="og:image" content="https://joigy.github.io/img/cover.jpg">
+  <meta property="og:url" content="https://joigy.github.io/">
+  <link rel="canonical" href="https://joigy.github.io/">
+  <link rel="alternate" type="application/atom+xml" href="atom.xml" title="Joy Pan">
+  <link rel="icon" type="image/svg+xml" href="img/joy.svg?v=20261226">
+  <link rel="stylesheet" href="css/joy.css?v=20261226">
+  <script defer src="js/sculpture.js"></script>
+  <script defer src="js/joy.js?v=20261226"></script>
 </head>
-<body>
-<a class="skip" href="#main">跳到正文</a>
-<header class="nav-wrap"><nav class="nav" aria-label="主导航"><a class="logo" href="#">joy<span class="logo-flower">✳</span></a><div class="nav-links"><a href="#about">关于我</a><a href="#explore">探索角落</a><a href="#notes">随手记</a></div><button class="motion-toggle" type="button" aria-pressed="false">动画 · 开</button></nav></header>
-<main id="main">
-<section class="hero section"><div class="hero-copy"><span class="eyebrow"><span class="little-star">✳</span> WELCOME TO MY LITTLE CORNER</span><h1>你好，我是 Joy<span class="wave" aria-hidden="true">✋</span><br>保持好奇，<br><span class="purple">慢慢创造。</span></h1><p class="intro">在研究里寻找答案，在创造中发现乐趣。<br>也给日常的灵感，留一点自由生长的空间。</p><div class="hero-actions"><a class="button primary" href="#explore">逛逛我的世界 <span aria-hidden="true">✳</span></a><a class="text-link" href="#about">多认识我一点</a></div><div class="hero-foot"><span class="hand-line" aria-hidden="true">〰</span> 一个持续生长中的个人空间</div></div>
-<div class="scene" aria-label="插画：一只紫色小猫坐在窗边，身边漂浮着书本、星星和灵感卡片" role="img">
-<div class="scene-grid"></div><div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="scene-spark s1">✳</span><span class="scene-spark s2">✧</span><span class="scene-spark s3">✦</span>
-<div class="float-card code-card" aria-hidden="true"><span class="card-dot"></span><span class="card-dot"></span><span class="card-dot"></span><strong>&lt; hello, world /&gt;</strong><i></i><i></i></div>
-<div class="float-card idea-card" aria-hidden="true"><span>✷</span> a little idea!</div>
-<svg class="cat-art" viewBox="0 0 480 430" aria-hidden="true"><ellipse cx="246" cy="383" rx="158" ry="18" fill="#cbc5db" opacity=".45"/><path d="M317 323c93-84 119 40 35 32" fill="none" stroke="#8b77bd" stroke-width="27" stroke-linecap="round"/><path d="M161 347c-7-60 5-126 75-129 76-4 94 61 93 129l-20 25H181Z" fill="#aa97d4" stroke="#4b3c66" stroke-width="3"/><ellipse cx="246" cy="321" rx="45" ry="49" fill="#d9ccec"/><path d="M140 169 144 70q2-15 14-4l53 42q36-10 64 0l52-42q12-10 14 5l6 99q3 88-101 90-106 0-106-91Z" fill="#aa97d4" stroke="#4b3c66" stroke-width="3" stroke-linejoin="round"/><path d="m156 90 5 47 31-17Z M326 90l-5 47-31-17Z" fill="#e9b8c7"/><g class="cat-eyes" stroke="#493758" stroke-width="7" stroke-linecap="round"><path d="M189 171v14M296 171v14"/></g><ellipse cx="176" cy="200" rx="17" ry="9" fill="#e8b1c2"/><ellipse cx="309" cy="200" rx="17" ry="9" fill="#e8b1c2"/><path d="m237 192 9 6 9-6Z" fill="#493758"/><path d="M246 199q-1 20-18 11m18-11q1 20 18 11" fill="none" stroke="#493758" stroke-width="3" stroke-linecap="round"/><path d="m161 188-33-5m33 16-35 7m204-18 33-5m-33 16 35 7" stroke="#493758" stroke-width="2" stroke-linecap="round"/><path d="M190 288q-17 42 3 64m106-64q17 42-3 64" fill="none" stroke="#4b3c66" stroke-width="3" stroke-linecap="round"/><rect x="148" y="345" width="197" height="31" rx="6" fill="#f8cc79" stroke="#4b3c66" stroke-width="3"/><path d="M248 345v31" stroke="#4b3c66" stroke-width="3"/><path d="M162 352h69m29 0h70m-168 9h69m29 0h70" stroke="#fff0c7" stroke-width="3"/><path d="M77 359v-52h42v52" fill="#f2ab90" stroke="#4b3c66" stroke-width="3"/><path d="M98 307v-67m0 39q-37-2-34-32 30 0 34 32m0-15q33-4 31-31-28 0-31 31" fill="#93b79e" stroke="#4b3c66" stroke-width="3" stroke-linejoin="round"/></svg>
-<div class="scene-caption">a curious mind, a cozy corner.</div><div class="float-card tiny-note" aria-hidden="true">保持好奇 <span>☺</span></div>
-</div></section>
-<div class="ticker" aria-hidden="true"><div>好奇心是日常燃料 <span>✳</span> MAKE THINGS. FIND JOY. <span>✳</span> 给灵感一点空间 <span>✳</span> STAY CURIOUS. <span>✳</span> 好奇心是日常燃料 <span>✳</span> MAKE THINGS. FIND JOY. <span>✳</span> 给灵感一点空间 <span>✳</span> STAY CURIOUS. <span>✳</span></div></div>
-<section id="about" class="section about reveal"><div class="section-tag">A LITTLE ABOUT ME</div><div class="about-layout"><h2>认真探索，<br>也认真感受生活<span class="purple">。</span></h2><div><p>这里是 Joy 的个人空间。研究、项目、零散的想法，还有值得留下的日常，都可以在这里相遇。</p><p class="muted">比起急着给自己一个定义，我更想用正在做的事，慢慢介绍自己。这个小角落也会随着新的经历，一起生长。</p><div class="tags"><span>✷ 好奇心常驻</span><span>⌘ 想法动手实现</span><span>☼ 收集日常灵感</span></div></div></div></section>
-<section id="explore" class="section explore"><div class="section-heading reveal"><div><span class="section-tag">THINGS I EXPLORE</span><h2>我的探索角落</h2></div><span class="side-note">不同的兴趣，同一个我。</span></div><div class="explore-grid">
-<article class="explore-card lavender reveal"><div class="card-top"><span class="category">研究与思考</span><span class="card-symbol">✳</span></div><div class="mini-art research-art" aria-hidden="true"><span></span><span></span><span></span><i>?</i></div><h3>从一个「为什么」开始</h3><p>给复杂问题多一点耐心，给新的可能多一点想象。这里将记录研究问题与探索过程。</p><span class="coming">内容正在慢慢整理</span></article>
-<article class="explore-card mint reveal"><div class="card-top"><span class="category">项目与创造</span><span class="card-symbol">⌘</span></div><div class="mini-art build-art" aria-hidden="true"><div><span>● ● ●</span><strong>hello, idea<span class="cursor">_</span></strong></div><i>✦</i></div><h3>让想法变成小作品</h3><p>从脑海里的一个念头，到可以使用、体验和分享的东西。第一件作品，就是这个小站。</p><a class="card-link" href="https://github.com/joigy" target="_blank" rel="noopener noreferrer">在 GitHub 看看 <span aria-hidden="true">↗</span><span class="sr-only">（新窗口打开）</span></a></article>
-<article class="explore-card peach reveal"><div class="card-top"><span class="category">生活与灵感</span><span class="card-symbol">☼</span></div><div class="mini-art life-art" aria-hidden="true"><div class="photo"><span class="photo-sun"></span><span class="hill"></span></div><i>✿</i></div><h3>普通日子也会发光</h3><p>为值得记住的瞬间留个位置。未来的照片、喜欢的事物和偶然的灵感，会在这里集合。</p><span class="coming">留给未来的小小收藏</span></article></div></section>
-<section id="notes" class="section notes reveal"><div class="section-heading"><div><span class="section-tag">LITTLE FIELD NOTES</span><h2>随手记一点</h2></div><span class="doodle" aria-hidden="true">〰 ✎</span></div><a class="note-row" href="/2024/03/18/hello-world/"><span class="note-date">2024.03.18</span><div><span class="note-label">最初的一页</span><h3>你好，世界。你好，新朋友。</h3><p>保留最初的问候，也从这里开启新的记录。</p></div><span class="note-icon" aria-hidden="true">↗</span></a><div class="notes-end">不用每次都很完整，有一点想法就很好。<span aria-hidden="true">✶</span></div></section>
-<section class="section hello reveal"><span class="hello-star" aria-hidden="true">✳</span><span class="section-tag">NICE TO MEET YOU</span><h2>世界很大，<br>很高兴在这里遇见你。</h2><p>如果某个想法让我们产生共鸣，就打个招呼吧。</p><a class="button primary" href="https://github.com/joigy" target="_blank" rel="noopener noreferrer">来 GitHub 找我 <span aria-hidden="true">☺</span><span class="sr-only">（新窗口打开）</span></a><button id="joy-button" class="joy-button" type="button">点这里，收下一点快乐 ✷</button><div id="joy-message" role="status" aria-live="polite"></div></section>
-</main><footer class="footer"><a class="logo" href="#">joy<span class="logo-flower">✳</span></a><span>用好奇心搭建，慢慢更新。</span><span>© <span id="year">2026</span> Joy</span></footer>
-</body></html>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 46 35">
+      <path d="M0 34 13 8h6L6 34zm9 0L26 0h6L15 34zm9 0L35 0h6L24 34zm13-8L44 0h2v8l-9 18z" fill="currentColor"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7a4.46 4.46 0 0 1 1.18-3.09c-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.05a4.45 4.45 0 0 1 1.18 3.09c0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M6 9c-2 1-4 2.5-4 4.5C2 16.5 6.6 19 12 19s10-2.5 10-5.5c0-2-2-3.5-4-4.5M5 5l1 4-4 .5m11 7 2.7 2-2 2.9"/><ellipse cx="12" cy="10" rx="3" ry="5"/></g></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.7"/></symbol>
+  </svg>
+
+  <header class="frame header">
+    <a class="brand" href="#top" aria-label="Joigy 首页"><svg aria-hidden="true"><use href="#mark"/></svg>JOIGY</a>
+    <nav aria-label="主导航">
+      <a href="#work">作品</a><a href="#path">经历</a><a href="#about">关于我</a>
+    </nav>
+    <a class="git" href="https://github.com/joigy"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+  </header>
+
+  <main id="main">
+    <section class="frame hero" aria-labelledby="name">
+      <div class="identity">
+        <h1 id="name">
+          <span class="sr-only">Joy Pan</span>
+          <svg class="wordmark" viewBox="0 0 454 320" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+            <g id="word-joy">
+            <path d="M77 3h46v96q0 58-62 58T0 96V84h45v13q0 22 16 22t16-22z"/>
+            <path d="M209 0c48 0 79 32 79 79s-31 78-79 78-79-31-79-78S161 0 209 0zm0 38c-21 0-32 16-32 41 0 24 11 40 32 40s32-16 32-40c0-25-11-41-32-41z"/>
+            <path d="M276 3h52l28 53 27-53h51l-56 93v58h-46V96z"/>
+            </g>
+            <g id="word-pan">
+            <path d="M3 166h72c39 0 60 20 60 54 0 32-21 53-60 53H49v44H3zm46 36v36h21q19 0 19-18t-19-18z"/>
+            <path d="m107 317 54-151h56l54 151h-48l-7-24h-56l-7 24zm62-58h37l-18-60z"/>
+            <path d="M276 166h44l52 80v-80h43v151h-44l-52-80v80h-43z"/>
+            <circle cx="438" cy="302" r="15" fill="var(--red)"/>
+            </g>
+          </svg>
+          <svg class="wide-name" viewBox="0 0 920 158" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+            <use href="#word-joy"/>
+            <use href="#word-pan" transform="translate(464 -164)"/>
+          </svg>
+        </h1>
+        <div class="bio">
+          <p>我是潘政跃，研究大模型怎样读懂符号。</p>
+          <p>我也写工具、做软件测试，偶尔用代码做海报。</p>
+        </div>
+      </div>
+      <figure class="stage" aria-label="可以旋转的生成艺术作品">
+        <div class="artboard">
+          <div class="shadow" aria-hidden="true"></div>
+          <img id="poster" src="img/knot.webp" alt="一根由朱红色薄片层叠而成的管带，绕成悬浮的三叶结">
+          <canvas id="sculpture" width="960" height="840" tabindex="0" aria-label="三维雕塑。拖动或用方向键旋转，空格暂停或继续，按 1、2、3 切换造型。" hidden></canvas>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        </div>
+        <figcaption class="art-controls" hidden>
+          <span class="hint"><svg aria-hidden="true"><use href="#drag"/></svg>拖动旋转</span>
+          <div class="shape-choices" role="group" aria-label="切换雕塑形态">
+            <button class="shape" type="button" data-shape="0" aria-pressed="true" aria-label="三叶结" title="三叶结">
+              <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 10C6 8 1 13 3 18c2 5 9 3 14-3 7-8 4-13-1-13S8 7 14 17c5 8 12 8 14 3s-2-9-9-10C11 9 6 21 11 25s11 1 11-5"/></svg>
+            </button>
+            <button class="shape" type="button" data-shape="1" aria-pressed="false" aria-label="双环" title="双环">
+              <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 15C11 8 9 6 6 8c-6 3-4 15 2 14 5 0 10-13 16-14 6-1 8 12 1 14-4 1-7-4-9-7Z"/></svg>
+            </button>
+            <button class="shape" type="button" data-shape="2" aria-pressed="false" aria-label="扭带" title="扭带">
+              <svg viewBox="0 0 32 30" aria-hidden="true"><ellipse cx="16" cy="15" rx="14" ry="8" transform="rotate(-33 16 15)"/><ellipse cx="16" cy="15" rx="14" ry="6" transform="rotate(36 16 15)"/></svg>
+            </button>
+          </div>
+          <div class="art-actions">
+            <button id="motion" class="icon-button" type="button" aria-label="暂停动画" title="暂停动画"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+            <button id="print" class="icon-button" type="button" aria-label="保存当前造型的艺术海报" title="保存这张海报"><svg aria-hidden="true"><use href="#download"/></svg></button>
+          </div>
+        </figcaption>
+        <div class="sr-only" aria-live="polite" id="art-status"></div>
+      </figure>
+    </section>
+
+    <section id="work" class="frame section" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">作品选集</h2>
+        <span class="mono">Selected work</span>
+      </div>
+      <div class="works">
+        <article>
+          <a class="work-link" href="#work/tokens" data-open="tokens" aria-haspopup="dialog" aria-label="打开符号切片实验">
+            <span class="work-cover">
+              <img src="img/tokens.svg" alt="黑底排印的变量名被朱红色切线分成不同片段">
+              <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
+            </span>
+            <div class="work-info"><h3>符号切片</h3><span class="mono">Tokenizer</span></div>
+          </a>
+          <p>把一道题里的变量换个名字，模型读到的还是同一串符号吗？</p>
+        </article>
+        <article>
+          <a class="work-link" href="#work/packets" data-open="packets" aria-haspopup="dialog" aria-label="打开数据包观察器">
+            <span class="work-cover">
+              <img src="img/packets.svg" alt="层层展开的协议切面，中间一层以蓝色标出">
+              <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
+            </span>
+            <div class="work-info"><h3>数据包观察器</h3><span class="mono">Packet viewer</span></div>
+          </a>
+          <p>在我写的网络分析工具里，筛掉一条记录，和删掉它有很大区别。</p>
+        </article>
+        <article>
+          <a class="work-link" href="#work/replay" data-open="replay" aria-haspopup="dialog" aria-label="打开网页测试回放">
+            <span class="work-cover">
+              <img src="img/replay.svg" alt="橙红色背景上依次叠放的浏览器窗口与放大的指针">
+              <span class="open-icon"><svg aria-hidden="true"><use href="#plus"/></svg></span>
+            </span>
+            <div class="work-info"><h3>网页测试回放</h3><span class="mono">Web testing</span></div>
+          </a>
+          <p>数量已经改成了 2，测试就算通过了吗？看看保存前后的证据。</p>
+        </article>
+      </div>
+      <noscript><p>开启 JavaScript 可操作三个实验。也可以阅读<a href="https://github.com/joigy/lab1a">网络分析工具源码</a>或<a href="https://github.com/yuanjz22/webtest-agent">WebTest Agent 项目说明</a>。</p></noscript>
+    </section>
+
+    <section id="path" class="frame section path" aria-labelledby="path-title">
+      <div class="section-head"><h2 id="path-title">个人经历</h2><span class="mono">Along the way</span></div>
+      <div class="milestones">
+        <article><span class="mono date now">现在</span><h3>研究大模型的符号推理</h3><p>我在琢磨一个细节。如果把题目里的变量重新命名，模型还能不能把每个名字和它的值对应起来？我从输入的切分方式入手，观察这个问题。</p></article>
+        <article><time class="mono date" datetime="2026-12">2026.12</time><h3>在系统里跟踪一次函数调用</h3><p>在中国科学院大学的《软件与系统安全》课程实验中，我对照调试记录，跟踪程序运行时栈和寄存器的变化，把过程整理成报告和演示。</p></article>
+        <article><time class="mono date" datetime="2026-11">2026.11</time><h3>写了一个图形化网络分析工具</h3><p>用 Python、Tkinter 和 libpcap 把数据包、协议字段和 TCP 会话放进同一个窗口。后来我把原始记录和筛选结果分开，换条件就不用重新导入文件了。</p></article>
+        <article><time class="mono date" datetime="2024-03">2024.03</time><h3>第一次把小站放到网上</h3><p>用 Hexo 和 GitHub Pages 搭了这个站。<a class="inline" href="2024/03/18/hello-world/">第一篇博客</a>只有两句正文，几秒钟就能读完。</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="frame section about" aria-labelledby="about-title">
+      <div class="section-head"><h2 id="about-title">关于我</h2><span class="mono">About me</span></div>
+      <div class="about-text">
+        <p>调试程序时，我最喜欢的一刻，是终于能说清楚它从哪一步开始跑偏。</p>
+        <p>我把同样的好奇心留给了这张网页。首页那团绕来绕去的线，可以转、可以换形状，也可以停在你喜欢的角度，存成一张海报。</p>
+        <a class="inline" href="#top">回到首页玩一玩</a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <span><svg aria-hidden="true"><use href="#mark"/></svg>© Joy Pan 2026</span>
+    <a class="git" href="https://github.com/joigy"><svg aria-hidden="true"><use href="#github"/></svg>github.com/joigy</a>
+  </footer>
+
+  <dialog id="lab" aria-labelledby="lab-title">
+    <div class="lab-bar">
+      <span id="lab-type" class="mono"></span>
+      <button class="close icon-button" type="button" aria-label="关闭作品"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <div class="lab-body">
+      <h2 id="lab-title"></h2>
+      <div id="experiment"></div>
+    </div>
+  </dialog>
+
+  <template id="tokens">
+    <p class="question">把变量名从 x 换成 zxq，题目的答案仍然是 5。换个名字试试，模型要读多少个 token？</p>
+    <div class="lab-demo token-demo">
+      <div class="switches" role="group" aria-label="变量名">
+        <button type="button" aria-pressed="false">x</button>
+        <button type="button" aria-pressed="true">zxq</button>
+        <button type="button" aria-pressed="false">k9x</button>
+        <button type="button" aria-pressed="false">qzvax</button>
+      </div>
+      <div class="equation" aria-live="polite"></div>
+      <div class="readout"><span id="counts"></span><span>cl100k_base</span></div>
+    </div>
+    <p>每个色块代表变量名里的一个 token。名字在题里出现两次，所以每多切一块，整道题就多两个 token。这里保留了空格和换行的计数。</p>
+    <p class="source">示例采用 <a class="inline" href="https://github.com/openai/tiktoken">OpenAI tiktoken</a> 的实际切分。它展示了输入的差别，模型答得对不对还需要单独测量。</p>
+  </template>
+
+  <template id="packets">
+    <p class="question">有一次，我切换筛选条件，却找不回上一轮隐藏的数据。现在试着只看 TCP，再切回全部，原始记录应该一条都不少。</p>
+    <div class="lab-demo packet-demo">
+      <div class="switches" role="group" aria-label="按协议筛选">
+        <button type="button" aria-pressed="true">全部</button>
+        <button type="button" aria-pressed="false">TCP</button>
+        <button type="button" aria-pressed="false">UDP</button>
+        <button type="button" aria-pressed="false">ICMP</button>
+      </div>
+      <table><caption class="sr-only">模拟数据包列表</caption><thead><tr><th>序号</th><th>协议</th><th>事件</th><th>长度</th></tr></thead><tbody></tbody></table>
+      <div class="readout"><span id="packet-count" role="status"></span><span>模拟记录</span></div>
+    </div>
+    <p>桌面版支持读取 PCAP、解码协议和跟踪 TCP 会话。我给切换筛选条件的场景补了回归测试，也修掉了列表更新后仍显示旧详情的问题。</p>
+    <p class="source">网页用一组固定样本演示筛选逻辑。<a class="inline" href="https://github.com/joigy/lab1a">查看桌面版源码与测试</a></p>
+  </template>
+
+  <template id="replay">
+    <p class="question">任务是把笔记本数量从 1 改成 2，保存后检查总价是否为 50 元。试试让保存失败，看看结论在哪一步改变。</p>
+    <div class="lab-demo replay-demo">
+      <div class="switches" role="group" aria-label="选择回放情景">
+        <button type="button" aria-pressed="true">正常保存</button>
+        <button type="button" aria-pressed="false">保存失败</button>
+        <button type="button" aria-pressed="false">缺少回执</button>
+      </div>
+      <div id="shop">
+        <div><span class="notebook" aria-hidden="true"></span><span>笔记本<small>¥25 / 本</small></span></div>
+        <span id="quantity"></span><strong id="amount"></strong>
+      </div>
+      <div class="steps"><span>检查初始值</span><span>编辑数量</span><span>保存</span><span>验证结果</span></div>
+      <p id="evidence" role="status"></p>
+      <button type="button" id="next" class="next-step">下一步</button>
+    </div>
+    <p>点过保存，只能说明执行了操作。要判断是否成功，还得看保存后的页面。没有拿到回执时，应该保留“证据不足”这个结论。</p>
+    <p class="source">这是我为本站写的交互演示，情景改编自 <a class="inline" href="https://github.com/yuanjz22/webtest-agent">yuanjz22 的 WebTest Agent</a>。所有步骤均在本地模拟。</p>
+  </template>
+</body>
+</html>

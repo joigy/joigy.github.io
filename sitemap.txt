@@ -1,2 +1,2 @@
-http://example.com/2024/03/18/hello-world/
-http://example.com/
+https://joigy.github.io/2024/03/18/hello-world/
+https://joigy.github.io/
