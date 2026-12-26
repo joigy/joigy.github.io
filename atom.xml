@@ -1,42 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-  <title>joy&#39;s Blog</title>
-  
-  <subtitle>joy</subtitle>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <title>Joy Pan · 技术手记</title>
   <link href="https://joigy.github.io/atom.xml" rel="self"/>
-  
-  <link href="https://joigy.github.io/"/>
-  <updated>2024-03-19T02:54:49.355Z</updated>
+  <link href="https://joigy.github.io/#writing"/>
+  <updated>2026-12-26T03:00:00Z</updated>
   <id>https://joigy.github.io/</id>
-  
-  <author>
-    <name>joy pan</name>
-    
-  </author>
-  
-  <generator uri="https://hexo.io/">Hexo</generator>
-  
+  <author><name>Joy Pan</name></author>
+  <entry>
+    <title>给变量改名之前，先固定什么？</title>
+    <link href="https://joigy.github.io/writing/changing-names/"/>
+    <id>https://joigy.github.io/writing/changing-names/</id>
+    <published>2026-12-26T03:00:00Z</published>
+    <updated>2026-12-26T03:00:00Z</updated>
+    <summary>改名时，变量出现的次数、运算符旁的空格，甚至一个换行，都值得单独检查。</summary>
+    <content type="html">&lt;h2>先从一道小题开始&lt;/h2>&lt;p>写下 x = 3，再问 x + 2 等于多少。把两个 x 都换成 qzvax，答案当然还是 5。可如果只改了第一行，第二行就引用了一个没定义过的变量。这是构造样本时最先要排除的错误。&lt;/p>&lt;h2>保留一个人眼难以察觉的细节&lt;/h2>&lt;p>在 cl100k_base 下，这两道题分别占 11 和 17 个 token。重命名之外，运算符前的空格和换行也可能改变切分。为了让对照有意义，我会从同一个模板生成两份文本，明确逐个字符检查允许变化的位置。&lt;/p>&lt;h2>长度不能替模型作答&lt;/h2>&lt;p>这次测量只回答了“输入有何不同”。要讨论推理表现，可以再找一组长度相同、名字不同的样本，和长度不同的样本一起测试。不同名字的常见程度仍然可能影响结果，值得单独记录。&lt;/p></content>
+  </entry>
+  <entry>
+    <title>筛选后的两条记录，怎么变回九条？</title>
+    <link href="https://joigy.github.io/writing/filter-state/"/>
+    <id>https://joigy.github.io/writing/filter-state/</id>
+    <published>2026-12-26T03:00:00Z</published>
+    <updated>2026-12-26T03:00:00Z</updated>
+    <summary>测试一个筛选器时，我现在更关心的是点完“全部”之后，屏幕上还剩什么。</summary>
+    <content type="html">&lt;h2>同一条规则，两个时机&lt;/h2>&lt;p>实时采集时，过滤条件决定哪些数据会被保留。打开已有文件时，用户通常希望先看到全部记录，再缩小显示范围。两处都可以写“只看 TCP”，但丢掉数据的代价完全不同。&lt;/p>&lt;h2>先问原始集合有没有变&lt;/h2>&lt;p>我改成在打开离线文件时忽略实时条件。此后每次刷新都从原始集合重新计算可见行，而不在上一次筛选结果里继续缩小。选中项消失时，旧详情和十六进制视图也要清空。&lt;/p>&lt;h2>把操作顺序写进测试&lt;/h2>&lt;p>测试在同一份 9 条记录上连续切换条件。只看 UDP 时显示 2 条，切到 HTTP 时显示 3 条，再看全部应该是 9 条。每一步都检查底层集合仍长为 9。重新加载一次再测试下个条件，反而会掩盖这个问题。&lt;/p></content>
+  </entry>
+  <entry>
+    <title>为什么要给“证据不足”留一个位置？</title>
+    <link href="https://joigy.github.io/writing/missing-evidence/"/>
+    <id>https://joigy.github.io/writing/missing-evidence/</id>
+    <published>2026-12-26T03:00:00Z</published>
+    <updated>2026-12-26T03:00:00Z</updated>
+    <summary>购物车的总价变成了 50 元。现在就可以宣布测试通过吗？</summary>
+    <content type="html">&lt;h2>输入框里的 2&lt;/h2>&lt;p>把数量从 1 改成 2，总价立刻从 25 元变成 50 元。这时界面确实响应了操作，但服务器是否接受修改还不知道。用这一帧截图作结论，会把即时预览和持久化混为一谈。&lt;/p>&lt;h2>我会在哪一刻取证&lt;/h2>&lt;p>先固定验收条件。若任务要求保存后依然是两本，就要检查保存后的购物车。如果进一步要求刷新后仍保留修改，还得多做一次刷新。这是两个不同的测试承诺。&lt;/p>&lt;h2>把未知留给下一步&lt;/h2>&lt;p>页面回到一本，是能反驳预期的证据。页面没有返回，只说明这次没能观察到结果。我在回放里保留第三条路径，让人看到两者的区别。遇到后一种，我会先重新读取购物车，避免重复提交。&lt;/p></content>
+  </entry>
   <entry>
     <title>joy’s Blog</title>
     <link href="https://joigy.github.io/2024/03/18/hello-world/"/>
     <id>https://joigy.github.io/2024/03/18/hello-world/</id>
     <published>2024-03-18T10:44:33.684Z</published>
     <updated>2024-03-19T02:54:49.355Z</updated>
-    
     <content type="html"><![CDATA[<hr><h2 id="joy’s-Blog"><a href="#joy’s-Blog" class="headerlink" title="joy’s Blog"></a>joy’s Blog</h2><p>你好！</p><p>这是一篇博客</p>]]></content>
-    
-    
-      
-      
     <summary type="html">&lt;hr&gt;
 &lt;h2 id=&quot;joy’s-Blog&quot;&gt;&lt;a href=&quot;#joy’s-Blog&quot; class=&quot;headerlink&quot; title=&quot;joy’s Blog&quot;&gt;&lt;/a&gt;joy’s Blog&lt;/h2&gt;&lt;p&gt;你好！&lt;/p&gt;
 &lt;p&gt;这是一篇博客&lt;/p&gt;
 </summary>
-      
-    
-    
-    
-    
   </entry>
-  
 </feed>

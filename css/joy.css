@@ -112,23 +112,7 @@ h2 { font-size: clamp(1.8rem, 2.8vw, 3.5rem); letter-spacing: -.055em; line-heig
 .footer > span svg { color: var(--red); width: 32px; height: 27px; }
 .footer .git { font-weight: 450; }
 
-html.with-dialog { overflow: hidden; }
-#lab {
-  width: min(670px, calc(100% - 32px)); max-width: none;
-  max-height: min(90vh, 900px); max-height: min(90dvh, 900px);
-  padding: 0; border: 0; margin: auto; color: var(--ink); background: var(--paper);
-  overscroll-behavior: contain; box-shadow: 0 25px 100px #14140e38;
-}
-#lab::backdrop { background: #1515108f; }
-#lab[open] { animation: open .27s cubic-bezier(.16,.76,.3,1); }
-@keyframes open { from { opacity: .3; transform: translateY(15px); } }
-.lab-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 28px 8px 36px; position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
-.lab-bar .mono { font-size: .9rem; }
-.close svg { transform: rotate(45deg); width: 28px; height: 28px; }
-.lab-body { padding: 28px 36px 32px; }
-.lab-body h2 { font-size: 2rem; margin-bottom: 14px; }
-.lab-body p { line-height: 1.8; }
-.lab-body .source { margin-top: 12px; font-size: .92rem; color: #63635b; }
+/* Demo controls shared by the project pages. */
 .lab-demo { margin-block: 24px; padding: 24px; background: #e9e8df; }
 .switches { display: flex; gap: 6px; flex-wrap: wrap; }
 .switches button, .next-step { min-height: 40px; padding: .52rem 1.1rem; border: 1px solid #c4c3ba; font-size: .93rem; line-height: 1.3; transition: color .15s, background .15s; }
@@ -136,12 +120,7 @@ html.with-dialog { overflow: hidden; }
 .switches button[aria-pressed=true], .next-step { background: var(--ink); color: #fff; border-color: var(--ink); }
 .next-step:hover { background: #33332f; }
 .readout { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; font: .84rem/1.5 var(--code); color: #55554e; }
-.token-demo, .token-demo .switches button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-.token-demo .switches button { font-family: var(--code); border-color: #66665f; }
-.token-demo .switches button[aria-pressed=true] { color: var(--ink); background: var(--paper); border-color: var(--paper); }
-.token-demo .switches button:not([aria-pressed=true]):hover { background: #484841; }
-.token-demo .readout { color: #c1c0bb; }
-.equation { padding-block: 36px; font: 520 clamp(1.15rem,4vw,2rem)/1.85 var(--code); white-space: pre; }
+.token-demo { background: var(--ink); color: var(--paper); }
 .equation span { display: inline-block; margin-right: .08em; padding-inline: .2em; line-height: 1.35; background: #ff612e; color: var(--ink); }
 .equation span:nth-child(2) { background: #f6bf90; }
 .equation span:nth-child(3) { background: #f6f5f0; }
@@ -157,11 +136,6 @@ html.with-dialog { overflow: hidden; }
 #shop > div { gap: 14px; }
 #amount { font: 580 1.22rem var(--code); min-width: 6ch; text-align: right; }
 .notebook { background: linear-gradient(90deg, var(--ink) 14%, var(--red) 14%); width: 34px; height: 45px; transform: rotate(-7deg); border-bottom: 3px solid #c5beab; }
-.steps { gap: 5px; }
-.steps span { display: block; width: 25%; padding-top: 8px; border-top: 3px solid #cccac0; font-size: .84rem; color: #626259; }
-.steps .done { border-color: var(--red); color: var(--ink); }
-#evidence { min-height: 3.55em; margin: 20px 0 10px; }
-
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 42fr 58fr; }
   .artboard { height: clamp(332px, 45vw, 468px); }
@@ -218,14 +192,8 @@ html.with-dialog { overflow: hidden; }
   .art-controls { margin-top: 13px; }
   .section-head h2 { font-size: 1.7rem; }
   .work-cover { aspect-ratio: 1.27; }
-  .lab-bar { padding: 8px 10px 8px 20px; }
-  .lab-body { padding: 22px 20px 26px; }
-  .lab-body h2 { font-size: 1.7rem; }
-  .lab-demo { margin: 18px -7px; padding: 16px 12px; }
   .switches { gap: 5px; }
   .switches button { font-size: .88rem; padding: .5rem .68rem; min-height: 42px; }
-  .equation { font-size: clamp(1.05rem, 4.8vw, 1.4rem); }
-  .steps span { font-size: .77rem; }
   .readout { font-size: .79rem; }
   #shop { padding-inline: 10px; }
   #shop > div { gap: 9px; }
@@ -243,7 +211,6 @@ html.with-dialog { overflow: hidden; }
   .hint, .art-actions { min-width: 76px; }
   .hero .icon-button, .shape { width: 37px; height: 40px; }
   .switches button { padding-inline: .5rem; font-size: .8rem; }
-  .steps span { font-size: .73rem; }
   .work-info .mono { font-size: .74rem; }
   .footer > span svg { width: 24px; }
   .footer .git, .footer > span { font-size: .78rem; }
@@ -265,3 +232,6 @@ html.with-dialog { overflow: hidden; }
 .archive-item { padding-block: 24px; border-top: 1px solid var(--line); font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 580; }
 .archive-item:hover { color: #b23812; }
 .archive-page footer { font-size: .95rem; }
+@media (max-width: 600px) {
+  .archive-item { flex-direction: column; align-items: start; gap: .55em; font-size: 1.1rem; }
+}

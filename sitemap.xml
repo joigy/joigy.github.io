@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <url>
-    <loc>https://joigy.github.io/2024/03/18/hello-world/</loc>
-    
-    <lastmod>2024-03-19</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-
-  <url>
-    <loc>https://joigy.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  
-
-  
+  <url><loc>https://joigy.github.io/</loc></url>
+  <url><loc>https://joigy.github.io/work/tokens/</loc></url>
+  <url><loc>https://joigy.github.io/work/packets/</loc></url>
+  <url><loc>https://joigy.github.io/work/replay/</loc></url>
+  <url><loc>https://joigy.github.io/writing/changing-names/</loc></url>
+  <url><loc>https://joigy.github.io/writing/filter-state/</loc></url>
+  <url><loc>https://joigy.github.io/writing/missing-evidence/</loc></url>
+  <url><loc>https://joigy.github.io/resume/</loc></url>
+  <url><loc>https://joigy.github.io/en/</loc></url>
+  <url><loc>https://joigy.github.io/en/work/tokens/</loc></url>
+  <url><loc>https://joigy.github.io/en/work/packets/</loc></url>
+  <url><loc>https://joigy.github.io/en/work/replay/</loc></url>
+  <url><loc>https://joigy.github.io/en/writing/changing-names/</loc></url>
+  <url><loc>https://joigy.github.io/en/writing/filter-state/</loc></url>
+  <url><loc>https://joigy.github.io/en/writing/missing-evidence/</loc></url>
+  <url><loc>https://joigy.github.io/en/resume/</loc></url>
+  <url><loc>https://joigy.github.io/2024/03/18/hello-world/</loc></url>
+  <url><loc>https://joigy.github.io/archives/</loc></url>
+  <url><loc>https://joigy.github.io/archives/2024/</loc></url>
+  <url><loc>https://joigy.github.io/archives/2024/03/</loc></url>
 </urlset>

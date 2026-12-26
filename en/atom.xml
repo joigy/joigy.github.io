@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Joy Pan · Writing</title>
+  <link href="https://joigy.github.io/en/atom.xml" rel="self"/>
+  <link href="https://joigy.github.io/en/#writing"/>
+  <updated>2026-12-26T03:00:00Z</updated>
+  <id>https://joigy.github.io/en/</id>
+  <author><name>Joy Pan</name></author>
+  <entry>
+    <title>What stays fixed when a variable changes its name?</title>
+    <link href="https://joigy.github.io/en/writing/changing-names/"/>
+    <id>https://joigy.github.io/en/writing/changing-names/</id>
+    <published>2026-12-26T03:00:00Z</published>
+    <updated>2026-12-26T03:00:00Z</updated>
+    <summary>When I rename a variable, I check each occurrence, the spaces around the operators and even the line break.</summary>
+    <content type="html">&lt;h2>Start small&lt;/h2>&lt;p>Set x = 3 and ask for x + 2. Replace both instances of x with qzvax and the answer remains 5. Replace only the first and the question now references an undefined variable. That is the first dataset error to rule out.&lt;/p>&lt;h2>Watch the whitespace&lt;/h2>&lt;p>With cl100k_base these prompts take 11 and 17 tokens. Spaces around operators and line breaks can also affect segmentation. I generate both texts from one template and check which character spans are allowed to change.&lt;/p>&lt;h2>Counts are not answers&lt;/h2>&lt;p>This measurement only tells us how the inputs differ. To study reasoning, compare a group of different names with the same token count against a group where the count varies. Name frequency is another potential factor worth recording.&lt;/p></content>
+  </entry>
+  <entry>
+    <title>How do two filtered rows become nine again?</title>
+    <link href="https://joigy.github.io/en/writing/filter-state/"/>
+    <id>https://joigy.github.io/en/writing/filter-state/</id>
+    <published>2026-12-26T03:00:00Z</published>
+    <updated>2026-12-26T03:00:00Z</updated>
+    <summary>The most revealing part of a filter test is often what happens after you select All.</summary>
+    <content type="html">&lt;h2>One rule, two moments&lt;/h2>&lt;p>A live capture filter decides what gets kept. Opening an existing file usually means loading everything and narrowing the view afterwards. Both controls might say “TCP only”, but discarding data has different consequences.&lt;/p>&lt;h2>Check the source set&lt;/h2>&lt;p>I changed offline loading to ignore the live filter. Each refresh now starts from the source set, not the previous subset. If the selection disappears, the details and hexadecimal view need to be cleared too.&lt;/p>&lt;h2>Test a sequence&lt;/h2>&lt;p>The test switches filters on the same nine records. UDP shows two, HTTP shows three, and All restores nine. At every step it checks that the source still contains nine records. Reloading between checks would hide the very bug the test is meant to catch.&lt;/p></content>
+  </entry>
+  <entry>
+    <title>Why leave room for an inconclusive result?</title>
+    <link href="https://joigy.github.io/en/writing/missing-evidence/"/>
+    <id>https://joigy.github.io/en/writing/missing-evidence/</id>
+    <published>2026-12-26T03:00:00Z</published>
+    <updated>2026-12-26T03:00:00Z</updated>
+    <summary>The cart total changed to ¥50. Is that enough to pass the test?</summary>
+    <content type="html">&lt;h2>The 2 in the input field&lt;/h2>&lt;p>Change the quantity from one to two and the total jumps from ¥25 to ¥50. The interface reacted, but the server may not have accepted the change. A screenshot at this point confuses a preview with persistence.&lt;/p>&lt;h2>When to look&lt;/h2>&lt;p>First state what is being tested. If two notebooks must remain after Save, inspect the cart after that action. If the change must survive a reload, actually reload. These are different guarantees.&lt;/p>&lt;h2>Keep the unknown visible&lt;/h2>&lt;p>Seeing one notebook again contradicts the expected result. Getting no page back means the outcome was not observed. The replay keeps this third path visible. I would read the cart again before risking a duplicate submission.&lt;/p></content>
+  </entry>
+</feed>

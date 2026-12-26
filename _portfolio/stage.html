@@ -1,0 +1,26 @@
+<figure class="stage" aria-label="可以旋转的生成艺术作品">
+        <div class="artboard">
+          <div class="shadow" aria-hidden="true"></div>
+          <img id="poster" src="img/knot.webp" alt="一根由朱红色薄片层叠而成的管带，绕成悬浮的三叶结">
+          <canvas id="sculpture" width="960" height="840" tabindex="0" aria-label="三维雕塑。拖动或用方向键旋转，空格暂停或继续，按 1、2、3 切换造型。" hidden></canvas>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        </div>
+        <figcaption class="art-controls" hidden>
+          <span class="hint"><svg aria-hidden="true"><use href="#drag"/></svg>拖动旋转</span>
+          <div class="shape-choices" role="group" aria-label="切换雕塑形态">
+            <button class="shape" type="button" data-shape="0" aria-pressed="true" aria-label="三叶结" title="三叶结">
+              <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 10C6 8 1 13 3 18c2 5 9 3 14-3 7-8 4-13-1-13S8 7 14 17c5 8 12 8 14 3s-2-9-9-10C11 9 6 21 11 25s11 1 11-5"/></svg>
+            </button>
+            <button class="shape" type="button" data-shape="1" aria-pressed="false" aria-label="双环" title="双环">
+              <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 15C11 8 9 6 6 8c-6 3-4 15 2 14 5 0 10-13 16-14 6-1 8 12 1 14-4 1-7-4-9-7Z"/></svg>
+            </button>
+            <button class="shape" type="button" data-shape="2" aria-pressed="false" aria-label="扭带" title="扭带">
+              <svg viewBox="0 0 32 30" aria-hidden="true"><ellipse cx="16" cy="15" rx="14" ry="8" transform="rotate(-33 16 15)"/><ellipse cx="16" cy="15" rx="14" ry="6" transform="rotate(36 16 15)"/></svg>
+            </button>
+          </div>
+          <div class="art-actions">
+            <button id="motion" class="icon-button" type="button" aria-label="暂停动画" title="暂停动画"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+            <button id="print" class="icon-button" type="button" aria-label="保存当前造型的艺术海报" title="保存这张海报"><svg aria-hidden="true"><use href="#download"/></svg></button>
+          </div>
+        </figcaption>
+        <div class="sr-only" aria-live="polite" id="art-status"></div></figure>

@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const canvas = document.querySelector('#sculpture');
+  const en = document.documentElement.lang === 'en';
   const still = document.querySelector('#poster');
   const bar = document.querySelector('.art-controls');
   const status = document.querySelector('#art-status');
@@ -283,7 +284,7 @@
   function setShape(num) {
     id = num;
     yaw = pitch = phase = 0;
-    status.textContent = '目前造型为' + choices[id].getAttribute('aria-label');
+    status.textContent = (en ? 'Current form: ' : '目前造型为') + choices[id].getAttribute('aria-label');
   }
   function changeShape(num) {
     if (num === id && !transition) return;
@@ -304,10 +305,10 @@
       transition = null;
       draw();
     }
-    const text = paused ? '播放动画' : '暂停动画';
+    const text = en ? (paused ? 'Play motion' : 'Pause motion') : (paused ? '播放动画' : '暂停动画');
     motion.setAttribute('aria-label', text);
     motion.title = text;
-    motion.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
+    motion.querySelector('use').setAttribute('href', paused ? '#play-icon' : '#pause');
     if (!paused) requestFrame();
   }
   function toggleMotion() {
@@ -379,12 +380,12 @@
     ctx.textAlign = 'right';
     ctx.fillText('JOIGY.GITHUB.IO', 1505, 1884);
     page.toBlob(blob => {
-      if (!blob) { status.textContent = '导出未成功，请再试一次'; return; }
+      if (!blob) { status.textContent = en ? 'Export failed. Please try again.' : '导出未成功，请再试一次'; return; }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'joy-pan-' + shapes[id].name.toLowerCase() + '.png';
       a.click();
-      status.textContent = '已生成 ' + a.download;
+      status.textContent = (en ? 'Saved ' : '已生成 ') + a.download;
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     });
   });
